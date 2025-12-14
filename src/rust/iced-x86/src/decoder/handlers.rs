@@ -107,8 +107,8 @@ pub(super) static INVALID_NO_MODRM_HANDLER: OpCodeHandler_Invalid = OpCodeHandle
 };
 
 #[repr(C)]
-pub(super) struct OpCodeHandler {
-	pub(super) has_modrm: bool,
+pub(crate) struct OpCodeHandler {
+	pub(crate) has_modrm: bool,
 }
 
 #[allow(non_camel_case_types)]

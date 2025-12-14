@@ -520,7 +520,7 @@ where
 	// Initialized to start of data (data_ptr) when decode() is called. Used to calculate current IP/offset (when decoding) if needed.
 	instr_start_data_ptr: usize,
 
-	handlers_map0: &'static [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x100],
+	pub(crate) handlers_map0: &'static [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x100],
 	// MAP0 is only used by MVEX. Don't allocate an extra array element if mvex feature is disabled (common case)
 	#[cfg(all(not(feature = "no_vex"), feature = "mvex"))]
 	handlers_vex_map0: &'static [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x100],
