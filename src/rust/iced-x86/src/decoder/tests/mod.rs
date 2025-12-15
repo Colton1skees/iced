@@ -3,14 +3,14 @@
 
 mod decoder_mem_test_case;
 mod decoder_test_case;
-pub(crate) mod enums;
+pub mod enums;
 mod mem_test_parser;
 mod misc_tests;
 #[cfg(feature = "serde")]
 mod serde_tests;
 mod test_cases;
 mod test_parser;
-pub(crate) mod test_utils;
+pub mod test_utils;
 
 use crate::decoder::tests::decoder_mem_test_case::*;
 use crate::decoder::tests::decoder_test_case::*;
@@ -23,7 +23,7 @@ use alloc::string::String;
 use core::fmt::Write;
 
 #[rustfmt::skip]
-pub(crate) static NON_DECODED_CODE_VALUES: [Code; 17] = [
+pub static NON_DECODED_CODE_VALUES: [Code; 17] = [
 	Code::DeclareByte,
 	Code::DeclareDword,
 	Code::DeclareQword,
@@ -43,7 +43,7 @@ pub(crate) static NON_DECODED_CODE_VALUES: [Code; 17] = [
 	Code::Fstsw_m2byte,
 ];
 #[rustfmt::skip]
-pub(crate) static NON_DECODED_CODE_VALUES1632: [Code; 3] = [
+pub static NON_DECODED_CODE_VALUES1632: [Code; 3] = [
 	Code::Popw_CS,
 	Code::Fstdw_AX,
 	Code::Fstsg_AX,

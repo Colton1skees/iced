@@ -69,7 +69,7 @@ static TUPLE_TYPE_TBL: [(u8, u8); 19] = [
 
 #[must_use]
 #[inline(always)]
-pub(crate) fn get_disp8n(tuple_type: TupleType, bcst: bool) -> u32 {
+pub fn get_disp8n(tuple_type: TupleType, bcst: bool) -> u32 {
 	let (mem, mem_bcst) = TUPLE_TYPE_TBL[tuple_type as usize];
 	if bcst {
 		mem_bcst as u32

@@ -7,9 +7,9 @@ use alloc::rc::Rc;
 use alloc::vec::Vec;
 use core::cell::RefCell;
 
-pub(super) struct Block {
-	pub(super) encoder: Encoder,
-	pub(super) rip: u64,
+pub struct Block {
+	pub encoder: Encoder,
+	pub rip: u64,
 	reloc_infos: Option<Vec<RelocInfo>>,
 	data_vec: Vec<Rc<RefCell<BlockData>>>,
 	alignment: u64,
@@ -21,7 +21,7 @@ pub(super) struct Block {
 }
 
 impl Block {
-	pub(super) fn new(bitness: u32, rip: u64, reloc_infos: Option<Vec<RelocInfo>>, start_index: usize, end_index: usize) -> Result<Self, IcedError> {
+	pub fn new(bitness: u32, rip: u64, reloc_infos: Option<Vec<RelocInfo>>, start_index: usize, end_index: usize) -> Result<Self, IcedError> {
 		Ok(Self {
 			encoder: Encoder::try_new(bitness)?,
 			rip,
@@ -35,17 +35,17 @@ impl Block {
 		})
 	}
 
-	pub(super) const fn is_in_block(&self, instr_index: usize) -> bool {
+	pub const fn is_in_block(&self, instr_index: usize) -> bool {
 		self.instr_indexes.0 <= instr_index && instr_index < self.instr_indexes.1
 	}
 
-	pub(super) fn alloc_pointer_location(&mut self) -> Rc<RefCell<BlockData>> {
+	pub fn alloc_pointer_location(&mut self) -> Rc<RefCell<BlockData>> {
 		let data = Rc::new(RefCell::new(BlockData { data: 0, address: 0, address_initd: false, is_valid: true }));
 		self.data_vec.push(data.clone());
 		data
 	}
 
-	pub(super) fn initialize_data(&mut self, base_addr: u64) {
+	pub fn initialize_data(&mut self, base_addr: u64) {
 		self.valid_data_address = base_addr;
 
 		let mut addr = base_addr.wrapping_add(self.alignment).wrapping_sub(1) & !self.alignment.wrapping_sub(1);
@@ -61,7 +61,7 @@ impl Block {
 		}
 	}
 
-	pub(super) fn write_data(&mut self) -> Result<(), IcedError> {
+	pub fn write_data(&mut self) -> Result<(), IcedError> {
 		if self.valid_data.is_empty() {
 			return Ok(());
 		}
@@ -95,47 +95,47 @@ impl Block {
 		Ok(())
 	}
 
-	pub(super) fn buffer_pos(&self) -> usize {
+	pub fn buffer_pos(&self) -> usize {
 		self.encoder.position()
 	}
 
-	pub(super) fn write_byte(&mut self, value: u32) {
+	pub fn write_byte(&mut self, value: u32) {
 		self.encoder.write_byte_internal(value);
 	}
 
-	pub(super) fn take_buffer(&mut self) -> Vec<u8> {
+	pub fn take_buffer(&mut self) -> Vec<u8> {
 		self.encoder.take_buffer()
 	}
 
-	pub(super) fn take_reloc_infos(&mut self) -> Vec<RelocInfo> {
+	pub fn take_reloc_infos(&mut self) -> Vec<RelocInfo> {
 		self.reloc_infos.take().unwrap_or_default()
 	}
 
-	pub(super) fn dispose(&mut self) {
+	pub fn dispose(&mut self) {
 		self.data_vec.clear();
 		self.valid_data.clear();
 	}
 
-	pub(super) const fn can_add_reloc_infos(&self) -> bool {
+	pub const fn can_add_reloc_infos(&self) -> bool {
 		self.reloc_infos.is_some()
 	}
 
-	pub(super) fn add_reloc_info(&mut self, reloc_info: RelocInfo) {
+	pub fn add_reloc_info(&mut self, reloc_info: RelocInfo) {
 		if let Some(ref mut reloc_infos) = self.reloc_infos {
 			reloc_infos.push(reloc_info);
 		}
 	}
 }
 
-pub(super) struct BlockData {
-	pub(super) data: u64,
+pub struct BlockData {
+	pub data: u64,
 	address: u64,
 	address_initd: bool,
-	pub(super) is_valid: bool,
+	pub is_valid: bool,
 }
 
 impl BlockData {
-	pub(super) const fn address(&self) -> Result<u64, IcedError> {
+	pub const fn address(&self) -> Result<u64, IcedError> {
 		if self.is_valid && self.address_initd {
 			Ok(self.address)
 		} else {

@@ -4,7 +4,7 @@
 use crate::{Code, CodeSize, Instruction, Register};
 
 #[must_use]
-pub(super) const fn is_rep_repe_repne_instruction(code: Code) -> bool {
+pub const fn is_rep_repe_repne_instruction(code: Code) -> bool {
 	matches!(
 		code,
 		Code::Insb_m8_DX
@@ -85,7 +85,7 @@ pub(super) const fn is_rep_repe_repne_instruction(code: Code) -> bool {
 }
 
 #[must_use]
-pub(super) const fn show_rep_or_repe_prefix_bool(code: Code, show_useless_prefixes: bool) -> bool {
+pub const fn show_rep_or_repe_prefix_bool(code: Code, show_useless_prefixes: bool) -> bool {
 	if show_useless_prefixes || is_rep_repe_repne_instruction(code) {
 		true
 	} else {
@@ -98,7 +98,7 @@ pub(super) const fn show_rep_or_repe_prefix_bool(code: Code, show_useless_prefix
 }
 
 #[must_use]
-pub(super) const fn show_repne_prefix_bool(code: Code, show_useless_prefixes: bool) -> bool {
+pub const fn show_repne_prefix_bool(code: Code, show_useless_prefixes: bool) -> bool {
 	// If it's a 'rep/repne' instruction, always show the prefix
 	if show_useless_prefixes || is_rep_repe_repne_instruction(code) {
 		true
@@ -108,12 +108,12 @@ pub(super) const fn show_repne_prefix_bool(code: Code, show_useless_prefixes: bo
 }
 
 #[must_use]
-pub(super) fn is_code64(code_size: CodeSize) -> bool {
+pub fn is_code64(code_size: CodeSize) -> bool {
 	code_size == CodeSize::Code64 || code_size == CodeSize::Unknown
 }
 
 #[must_use]
-pub(super) fn get_default_segment_register(instruction: &Instruction) -> Register {
+pub fn get_default_segment_register(instruction: &Instruction) -> Register {
 	let base_reg = instruction.memory_base();
 	if base_reg == Register::BP || base_reg == Register::EBP || base_reg == Register::ESP || base_reg == Register::RBP || base_reg == Register::RSP {
 		Register::SS
@@ -123,7 +123,7 @@ pub(super) fn get_default_segment_register(instruction: &Instruction) -> Registe
 }
 
 #[must_use]
-pub(super) fn show_segment_prefix_bool(mut default_seg_reg: Register, instruction: &Instruction, show_useless_prefixes: bool) -> bool {
+pub fn show_segment_prefix_bool(mut default_seg_reg: Register, instruction: &Instruction, show_useless_prefixes: bool) -> bool {
 	if instruction.code().ignores_segment() {
 		return show_useless_prefixes;
 	}
@@ -149,7 +149,7 @@ pub(super) fn show_segment_prefix_bool(mut default_seg_reg: Register, instructio
 }
 
 #[must_use]
-pub(super) const fn is_repe_or_repne_instruction(code: Code) -> bool {
+pub const fn is_repe_or_repne_instruction(code: Code) -> bool {
 	matches!(
 		code,
 		Code::Cmpsb_m8_m8
@@ -165,7 +165,7 @@ pub(super) const fn is_repe_or_repne_instruction(code: Code) -> bool {
 
 #[must_use]
 #[inline]
-pub(super) const fn is_notrack_prefix_branch(code: Code) -> bool {
+pub const fn is_notrack_prefix_branch(code: Code) -> bool {
 	const _: () = assert!(Code::Jmp_rm16 as u32 + 1 == Code::Jmp_rm32 as u32);
 	const _: () = assert!(Code::Jmp_rm16 as u32 + 2 == Code::Jmp_rm64 as u32);
 	const _: () = assert!(Code::Call_rm16 as u32 + 1 == Code::Call_rm32 as u32);

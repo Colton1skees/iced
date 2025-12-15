@@ -16,7 +16,7 @@ enum InstrKind {
 	Uninitialized,
 }
 
-pub(super) struct JccInstr {
+pub struct JccInstr {
 	bitness: u8,
 	instruction: Instruction,
 	target_instr: TargetInstr,
@@ -45,7 +45,7 @@ impl JccInstr {
 		2 + InstrUtils::CALL_OR_JMP_POINTER_DATA_INSTRUCTION_SIZE64
 	}
 
-	pub(super) fn new(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Self {
+	pub fn new(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Self {
 		let mut instr_kind = InstrKind::Uninitialized;
 		let mut instr_copy: Instruction;
 		let short_instruction_size;

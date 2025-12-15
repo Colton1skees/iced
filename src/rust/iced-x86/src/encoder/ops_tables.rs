@@ -520,7 +520,7 @@ static OP_X: OpX = OpX;
 static OP_Y: OpY = OpY;
 
 #[rustfmt::skip]
-pub(super) static LEGACY_TABLE: [&(dyn Op + Sync); 76] = [
+pub static LEGACY_TABLE: [&(dyn Op + Sync); 76] = [
 	&NONE,// None
 	&OP_A_2,// farbr2_2
 	&OP_A_4,// farbr4_2
@@ -600,7 +600,7 @@ pub(super) static LEGACY_TABLE: [&(dyn Op + Sync); 76] = [
 ];
 #[cfg(not(feature = "no_vex"))]
 #[rustfmt::skip]
-pub(super) static VEX_TABLE: [&(dyn Op + Sync); 39] = [
+pub static VEX_TABLE: [&(dyn Op + Sync); 39] = [
 	&NONE,// None
 	&OP_MOD_RM_RM_MEM_ONLY_FALSE,// mem
 	&OP_VSIB_XMM0_XMM15,// mem_vsib32x
@@ -643,7 +643,7 @@ pub(super) static VEX_TABLE: [&(dyn Op + Sync); 39] = [
 ];
 #[cfg(not(feature = "no_xop"))]
 #[rustfmt::skip]
-pub(super) static XOP_TABLE: [&(dyn Op + Sync); 19] = [
+pub static XOP_TABLE: [&(dyn Op + Sync); 19] = [
 	&NONE,// None
 	&OP_MOD_RM_RM_EAX_R15_D,// r32_or_mem
 	&OP_MOD_RM_RM_RAX_R15,// r64_or_mem
@@ -666,7 +666,7 @@ pub(super) static XOP_TABLE: [&(dyn Op + Sync); 19] = [
 ];
 #[cfg(not(feature = "no_evex"))]
 #[rustfmt::skip]
-pub(super) static EVEX_TABLE: [&(dyn Op + Sync); 32] = [
+pub static EVEX_TABLE: [&(dyn Op + Sync); 32] = [
 	&NONE,// None
 	&OP_MOD_RM_RM_MEM_ONLY_FALSE,// mem
 	&OP_VSIB_XMM0_XMM31,// mem_vsib32x
@@ -702,7 +702,7 @@ pub(super) static EVEX_TABLE: [&(dyn Op + Sync); 32] = [
 ];
 #[cfg(feature = "mvex")]
 #[rustfmt::skip]
-pub(super) static MVEX_TABLE: [&(dyn Op + Sync); 9] = [
+pub static MVEX_TABLE: [&(dyn Op + Sync); 9] = [
 	&NONE,// None
 	&OP_MOD_RM_RM_MEM_ONLY_FALSE,// mem
 	&OP_VSIB_ZMM0_ZMM31,// mem_vsib32z

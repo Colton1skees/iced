@@ -3820,7 +3820,7 @@ impl Default for Mnemonic {
 }
 #[allow(non_camel_case_types)]
 #[allow(dead_code)]
-pub(crate) type MnemonicUnderlyingType = u16;
+pub type MnemonicUnderlyingType = u16;
 #[rustfmt::skip]
 impl Mnemonic {
 	/// Iterates over all `Mnemonic` enum values

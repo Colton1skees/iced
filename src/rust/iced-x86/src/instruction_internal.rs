@@ -5,7 +5,7 @@
 // all functions even if they're private, they've been moved here.
 //	https://github.com/rust-analyzer/rust-analyzer/issues/824
 // If this 2 year old issue is ever fixed, move these funcs back and remove
-// pub(crate) from Instruction's fields.
+// pub from Instruction's fields.
 
 use crate::iced_constants::IcedConstants;
 #[cfg(feature = "encoder")]
@@ -14,138 +14,138 @@ use crate::*;
 
 #[cfg(feature = "decoder")]
 #[inline]
-pub(crate) fn internal_set_len(this: &mut Instruction, len: u32) {
+pub fn internal_set_len(this: &mut Instruction, len: u32) {
 	debug_assert!(len <= IcedConstants::MAX_INSTRUCTION_LENGTH as u32);
 	this.len = len as u8;
 }
 
 #[cfg(feature = "decoder")]
 #[inline]
-pub(crate) fn internal_set_code_size(this: &mut Instruction, new_value: CodeSize) {
+pub fn internal_set_code_size(this: &mut Instruction, new_value: CodeSize) {
 	this.flags1 |= (new_value as u32) << InstrFlags1::CODE_SIZE_SHIFT;
 }
 
 #[cfg(feature = "instr_info")]
 #[must_use]
 #[inline]
-pub(crate) const fn internal_has_repe_or_repne_prefix(this: &Instruction) -> bool {
+pub const fn internal_has_repe_or_repne_prefix(this: &Instruction) -> bool {
 	(this.flags1 & (InstrFlags1::REPE_PREFIX | InstrFlags1::REPNE_PREFIX)) != 0
 }
 
 #[cfg(any(feature = "decoder", feature = "encoder"))]
 #[inline]
-pub(crate) fn internal_set_has_repe_prefix(this: &mut Instruction) {
+pub fn internal_set_has_repe_prefix(this: &mut Instruction) {
 	this.flags1 = (this.flags1 & !InstrFlags1::REPNE_PREFIX) | InstrFlags1::REPE_PREFIX
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm", feature = "fast_fmt"))]
 #[inline]
-pub(crate) const fn internal_has_any_of_lock_rep_repne_prefix(this: &Instruction) -> u32 {
+pub const fn internal_has_any_of_lock_rep_repne_prefix(this: &Instruction) -> u32 {
 	this.flags1 & (InstrFlags1::LOCK_PREFIX | InstrFlags1::REPE_PREFIX | InstrFlags1::REPNE_PREFIX)
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm", feature = "fast_fmt"))]
 #[inline]
-pub(crate) const fn internal_has_op_mask_or_zeroing_masking(this: &Instruction) -> bool {
+pub const fn internal_has_op_mask_or_zeroing_masking(this: &Instruction) -> bool {
 	(this.flags1 & ((InstrFlags1::OP_MASK_MASK << InstrFlags1::OP_MASK_SHIFT) | InstrFlags1::ZEROING_MASKING)) != 0
 }
 
 #[cfg(feature = "decoder")]
 #[inline]
-pub(crate) fn internal_clear_has_repe_repne_prefix(this: &mut Instruction) {
+pub fn internal_clear_has_repe_repne_prefix(this: &mut Instruction) {
 	this.flags1 &= !(InstrFlags1::REPE_PREFIX | InstrFlags1::REPNE_PREFIX)
 }
 
 #[cfg(any(feature = "decoder", feature = "encoder"))]
 #[inline]
-pub(crate) fn internal_set_has_repne_prefix(this: &mut Instruction) {
+pub fn internal_set_has_repne_prefix(this: &mut Instruction) {
 	this.flags1 = (this.flags1 & !InstrFlags1::REPE_PREFIX) | InstrFlags1::REPNE_PREFIX
 }
 
 #[cfg(feature = "instr_info")]
 #[must_use]
 #[inline]
-pub(crate) const fn internal_op0_is_not_reg_or_op1_is_not_reg(this: &Instruction) -> bool {
+pub const fn internal_op0_is_not_reg_or_op1_is_not_reg(this: &Instruction) -> bool {
 	const _: () = assert!(Register::None as u32 == 0);
 	((this.op_kinds[0] as RegisterUnderlyingType) | (this.op_kinds[1] as RegisterUnderlyingType)) != 0
 }
 
 #[cfg(feature = "decoder")]
 #[inline]
-pub(crate) fn internal_set_memory_displ_size(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_memory_displ_size(this: &mut Instruction, new_value: u32) {
 	debug_assert!(new_value <= 4);
 	this.displ_size = new_value as u8;
 }
 
 #[must_use]
 #[inline]
-pub(crate) const fn internal_get_memory_index_scale(this: &Instruction) -> u32 {
+pub const fn internal_get_memory_index_scale(this: &Instruction) -> u32 {
 	this.scale as u32
 }
 
 #[cfg(feature = "decoder")]
 #[inline]
-pub(crate) fn internal_set_memory_index_scale(this: &mut Instruction, new_value: InstrScale) {
+pub fn internal_set_memory_index_scale(this: &mut Instruction, new_value: InstrScale) {
 	this.scale = new_value;
 }
 
 #[cfg(any(feature = "decoder", feature = "encoder"))]
 #[inline]
-pub(crate) fn internal_set_immediate8(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_immediate8(this: &mut Instruction, new_value: u32) {
 	this.immediate = new_value;
 }
 
 #[cfg(any(feature = "decoder", feature = "encoder"))]
 #[inline]
-pub(crate) fn internal_set_immediate8_2nd(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_immediate8_2nd(this: &mut Instruction, new_value: u32) {
 	this.mem_displ = new_value as u64;
 }
 
 #[cfg(any(feature = "decoder", feature = "encoder"))]
 #[inline]
-pub(crate) fn internal_set_immediate16(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_immediate16(this: &mut Instruction, new_value: u32) {
 	this.immediate = new_value;
 }
 
 #[cfg(feature = "decoder")]
 #[inline]
-pub(crate) fn internal_set_immediate64_lo(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_immediate64_lo(this: &mut Instruction, new_value: u32) {
 	this.immediate = new_value;
 }
 
 #[cfg(feature = "decoder")]
 #[inline]
-pub(crate) fn internal_set_immediate64_hi(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_immediate64_hi(this: &mut Instruction, new_value: u32) {
 	this.mem_displ = new_value as u64;
 }
 
 #[cfg(feature = "decoder")]
 #[inline]
-pub(crate) fn internal_set_near_branch16(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_near_branch16(this: &mut Instruction, new_value: u32) {
 	this.mem_displ = new_value as u64;
 }
 
 #[cfg(feature = "decoder")]
 #[inline]
-pub(crate) fn internal_set_far_branch16(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_far_branch16(this: &mut Instruction, new_value: u32) {
 	this.immediate = new_value;
 }
 
 #[cfg(feature = "decoder")]
 #[inline]
-pub(crate) fn internal_set_far_branch_selector(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_far_branch_selector(this: &mut Instruction, new_value: u32) {
 	this.mem_displ = new_value as u64;
 }
 
 #[cfg(feature = "fast_fmt")]
 #[inline]
-pub(crate) const fn internal_segment_prefix_raw(this: &Instruction) -> u32 {
+pub const fn internal_segment_prefix_raw(this: &Instruction) -> u32 {
 	((this.flags1 >> InstrFlags1::SEGMENT_PREFIX_SHIFT) & InstrFlags1::SEGMENT_PREFIX_MASK).wrapping_sub(1)
 }
 
 #[cfg(feature = "fast_fmt")]
 #[inline]
-pub(crate) fn internal_op_register(this: &Instruction, operand: u32) -> Register {
+pub fn internal_op_register(this: &Instruction, operand: u32) -> Register {
 	const _: () = assert!(IcedConstants::MAX_OP_COUNT == 5);
 	if let Some(&reg) = this.regs.get(operand as usize) {
 		reg
@@ -159,14 +159,14 @@ pub(crate) fn internal_op_register(this: &Instruction, operand: u32) -> Register
 #[cfg(any(not(feature = "no_evex"), feature = "mvex"))]
 #[must_use]
 #[inline]
-pub(crate) const fn internal_op_mask(this: &Instruction) -> u32 {
+pub const fn internal_op_mask(this: &Instruction) -> u32 {
 	(this.flags1 >> InstrFlags1::OP_MASK_SHIFT) & InstrFlags1::OP_MASK_MASK
 }
 
 #[cfg(feature = "decoder")]
 #[cfg(any(not(feature = "no_evex"), feature = "mvex"))]
 #[inline]
-pub(crate) fn internal_set_op_mask(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_op_mask(this: &mut Instruction, new_value: u32) {
 	debug_assert!(new_value <= 7);
 	this.flags1 |= new_value << InstrFlags1::OP_MASK_SHIFT
 }
@@ -174,27 +174,27 @@ pub(crate) fn internal_set_op_mask(this: &mut Instruction, new_value: u32) {
 #[cfg(feature = "decoder")]
 #[cfg(any(not(feature = "no_evex"), feature = "mvex"))]
 #[inline]
-pub(crate) fn internal_set_rounding_control(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_rounding_control(this: &mut Instruction, new_value: u32) {
 	debug_assert!(new_value < IcedConstants::ROUNDING_CONTROL_ENUM_COUNT as u32);
 	this.flags1 |= new_value << InstrFlags1::ROUNDING_CONTROL_SHIFT;
 }
 
 #[cfg(any(feature = "intel", feature = "masm", feature = "fast_fmt"))]
 #[inline]
-pub(crate) const fn internal_has_rounding_control_or_sae(this: &Instruction) -> bool {
+pub const fn internal_has_rounding_control_or_sae(this: &Instruction) -> bool {
 	(this.flags1 & ((InstrFlags1::ROUNDING_CONTROL_MASK << InstrFlags1::ROUNDING_CONTROL_SHIFT) | InstrFlags1::SUPPRESS_ALL_EXCEPTIONS)) != 0
 }
 
 #[cfg(feature = "encoder")]
 #[inline]
-pub(crate) fn internal_set_declare_data_len(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_declare_data_len(this: &mut Instruction, new_value: u32) {
 	debug_assert!(new_value <= 0x10);
 	this.flags1 |= (new_value - 1) << InstrFlags1::DATA_LENGTH_SHIFT;
 }
 
 #[cfg(all(feature = "decoder", feature = "mvex"))]
 #[inline]
-pub(crate) fn internal_set_mvex_reg_mem_conv(this: &mut Instruction, new_value: u32) {
+pub fn internal_set_mvex_reg_mem_conv(this: &mut Instruction, new_value: u32) {
 	debug_assert!(new_value < IcedConstants::MVEX_REG_MEM_CONV_ENUM_COUNT as u32);
 	this.immediate |= new_value << MvexInstrFlags::MVEX_REG_MEM_CONV_SHIFT;
 }
@@ -463,7 +463,7 @@ static REG_TO_ADDR_SIZE: [u8; IcedConstants::REGISTER_ENUM_COUNT] = [
 // GENERATOR-END: RegToAddrSize
 
 #[must_use]
-pub(crate) fn get_address_size_in_bytes(base_reg: Register, index_reg: Register, displ_size: u32, code_size: CodeSize) -> u32 {
+pub fn get_address_size_in_bytes(base_reg: Register, index_reg: Register, displ_size: u32, code_size: CodeSize) -> u32 {
 	let size = REG_TO_ADDR_SIZE[base_reg as usize] | REG_TO_ADDR_SIZE[index_reg as usize];
 	if size != 0 {
 		size as u32
@@ -480,7 +480,7 @@ pub(crate) fn get_address_size_in_bytes(base_reg: Register, index_reg: Register,
 }
 
 #[cfg(feature = "encoder")]
-pub(crate) fn initialize_signed_immediate(instruction: &mut Instruction, operand: usize, immediate: i64) -> Result<(), IcedError> {
+pub fn initialize_signed_immediate(instruction: &mut Instruction, operand: usize, immediate: i64) -> Result<(), IcedError> {
 	let op_kind = get_immediate_op_kind(instruction.code(), operand)?;
 	instruction.try_set_op_kind(operand as u32, op_kind)?;
 
@@ -557,7 +557,7 @@ pub(crate) fn initialize_signed_immediate(instruction: &mut Instruction, operand
 }
 
 #[cfg(feature = "encoder")]
-pub(crate) fn initialize_unsigned_immediate(instruction: &mut Instruction, operand: usize, immediate: u64) -> Result<(), IcedError> {
+pub fn initialize_unsigned_immediate(instruction: &mut Instruction, operand: usize, immediate: u64) -> Result<(), IcedError> {
 	let op_kind = get_immediate_op_kind(instruction.code(), operand)?;
 	instruction.try_set_op_kind(operand as u32, op_kind)?;
 
@@ -668,7 +668,7 @@ fn get_immediate_op_kind(code: Code, operand: usize) -> Result<OpKind, IcedError
 }
 
 #[cfg(feature = "encoder")]
-pub(crate) fn get_near_branch_op_kind(code: Code, operand: usize) -> Result<OpKind, IcedError> {
+pub fn get_near_branch_op_kind(code: Code, operand: usize) -> Result<OpKind, IcedError> {
 	let operands = &crate::encoder::handlers_table::HANDLERS_TABLE[code as usize].operands;
 	if let Some(op) = operands.get(operand) {
 		match op.near_branch_op_kind() {
@@ -691,7 +691,7 @@ pub(crate) fn get_near_branch_op_kind(code: Code, operand: usize) -> Result<OpKi
 }
 
 #[cfg(feature = "encoder")]
-pub(crate) fn get_far_branch_op_kind(code: Code, operand: usize) -> Result<OpKind, IcedError> {
+pub fn get_far_branch_op_kind(code: Code, operand: usize) -> Result<OpKind, IcedError> {
 	let operands = &crate::encoder::handlers_table::HANDLERS_TABLE[code as usize].operands;
 	if let Some(op) = operands.get(operand) {
 		match op.far_branch_op_kind() {
@@ -714,7 +714,7 @@ pub(crate) fn get_far_branch_op_kind(code: Code, operand: usize) -> Result<OpKin
 }
 
 #[cfg(feature = "encoder")]
-pub(crate) fn with_string_reg_segrsi(
+pub fn with_string_reg_segrsi(
 	code: Code, address_size: u32, register: Register, segment_prefix: Register, rep_prefix: RepPrefixKind,
 ) -> Result<Instruction, IcedError> {
 	let mut instruction = Instruction::default();
@@ -744,7 +744,7 @@ pub(crate) fn with_string_reg_segrsi(
 }
 
 #[cfg(feature = "encoder")]
-pub(crate) fn with_string_reg_esrdi(code: Code, address_size: u32, register: Register, rep_prefix: RepPrefixKind) -> Result<Instruction, IcedError> {
+pub fn with_string_reg_esrdi(code: Code, address_size: u32, register: Register, rep_prefix: RepPrefixKind) -> Result<Instruction, IcedError> {
 	let mut instruction = Instruction::default();
 	instruction.set_code(code);
 
@@ -770,7 +770,7 @@ pub(crate) fn with_string_reg_esrdi(code: Code, address_size: u32, register: Reg
 }
 
 #[cfg(feature = "encoder")]
-pub(crate) fn with_string_esrdi_reg(code: Code, address_size: u32, register: Register, rep_prefix: RepPrefixKind) -> Result<Instruction, IcedError> {
+pub fn with_string_esrdi_reg(code: Code, address_size: u32, register: Register, rep_prefix: RepPrefixKind) -> Result<Instruction, IcedError> {
 	let mut instruction = Instruction::default();
 	instruction.set_code(code);
 
@@ -796,7 +796,7 @@ pub(crate) fn with_string_esrdi_reg(code: Code, address_size: u32, register: Reg
 }
 
 #[cfg(feature = "encoder")]
-pub(crate) fn with_string_segrsi_esrdi(
+pub fn with_string_segrsi_esrdi(
 	code: Code, address_size: u32, segment_prefix: Register, rep_prefix: RepPrefixKind,
 ) -> Result<Instruction, IcedError> {
 	let mut instruction = Instruction::default();
@@ -831,7 +831,7 @@ pub(crate) fn with_string_segrsi_esrdi(
 }
 
 #[cfg(feature = "encoder")]
-pub(crate) fn with_string_esrdi_segrsi(
+pub fn with_string_esrdi_segrsi(
 	code: Code, address_size: u32, segment_prefix: Register, rep_prefix: RepPrefixKind,
 ) -> Result<Instruction, IcedError> {
 	let mut instruction = Instruction::default();
@@ -866,7 +866,7 @@ pub(crate) fn with_string_esrdi_segrsi(
 }
 
 #[cfg(feature = "encoder")]
-pub(crate) fn with_maskmov(
+pub fn with_maskmov(
 	code: Code, address_size: u32, register1: Register, register2: Register, segment_prefix: Register,
 ) -> Result<Instruction, IcedError> {
 	let mut instruction = Instruction::default();

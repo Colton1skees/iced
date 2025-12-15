@@ -41,7 +41,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn ptr(mut self) -> Self {
+	pub fn ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::None);
 		self
 	}
@@ -49,7 +49,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn byte_ptr(mut self) -> Self {
+	pub fn byte_ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::Byte);
 		self
 	}
@@ -57,7 +57,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn word_ptr(mut self) -> Self {
+	pub fn word_ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::Word);
 		self
 	}
@@ -65,7 +65,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn dword_ptr(mut self) -> Self {
+	pub fn dword_ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::Dword);
 		self
 	}
@@ -73,7 +73,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn qword_ptr(mut self) -> Self {
+	pub fn qword_ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::Qword);
 		self
 	}
@@ -81,7 +81,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn mmword_ptr(mut self) -> Self {
+	pub fn mmword_ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::Qword);
 		self
 	}
@@ -89,7 +89,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn tbyte_ptr(mut self) -> Self {
+	pub fn tbyte_ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::Tbyte);
 		self
 	}
@@ -97,7 +97,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn tword_ptr(mut self) -> Self {
+	pub fn tword_ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::Tbyte);
 		self
 	}
@@ -105,7 +105,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn fword_ptr(mut self) -> Self {
+	pub fn fword_ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::Fword);
 		self
 	}
@@ -113,7 +113,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn oword_ptr(mut self) -> Self {
+	pub fn oword_ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::Xword);
 		self
 	}
@@ -121,7 +121,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn xmmword_ptr(mut self) -> Self {
+	pub fn xmmword_ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::Xword);
 		self
 	}
@@ -129,7 +129,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn ymmword_ptr(mut self) -> Self {
+	pub fn ymmword_ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::Yword);
 		self
 	}
@@ -137,7 +137,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn zmmword_ptr(mut self) -> Self {
+	pub fn zmmword_ptr(mut self) -> Self {
 		self.state.ptr(MemoryOperandSize::Zword);
 		self
 	}
@@ -145,7 +145,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn bcst(mut self) -> Self {
+	pub fn bcst(mut self) -> Self {
 		self.state.bcst(MemoryOperandSize::None);
 		self
 	}
@@ -153,7 +153,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn word_bcst(mut self) -> Self {
+	pub fn word_bcst(mut self) -> Self {
 		self.state.bcst(MemoryOperandSize::Word);
 		self
 	}
@@ -161,7 +161,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn dword_bcst(mut self) -> Self {
+	pub fn dword_bcst(mut self) -> Self {
 		self.state.bcst(MemoryOperandSize::Dword);
 		self
 	}
@@ -169,7 +169,7 @@ impl AsmMemoryOperand {
 	#[must_use]
 	#[inline]
 	#[rustfmt::skip]
-	pub(crate) fn qword_bcst(mut self) -> Self {
+	pub fn qword_bcst(mut self) -> Self {
 		self.state.bcst(MemoryOperandSize::Qword);
 		self
 	}
@@ -281,13 +281,13 @@ impl AsmMemoryOperand {
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn is_displacement_only(&self) -> bool {
+	pub fn is_displacement_only(&self) -> bool {
 		self.base == Register::None && self.index == Register::None
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn to_memory_operand(self, bitness: u32) -> MemoryOperand {
+	pub fn to_memory_operand(self, bitness: u32) -> MemoryOperand {
 		MemoryOperand {
 			segment_prefix: self.state.segment(),
 			base: self.base,
@@ -301,25 +301,25 @@ impl AsmMemoryOperand {
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn is_broadcast(&self) -> bool {
+	pub fn is_broadcast(&self) -> bool {
 		self.state.is_broadcast()
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn size(&self) -> MemoryOperandSize {
+	pub fn size(&self) -> MemoryOperandSize {
 		self.state.size()
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn index(&self) -> Register {
+	pub fn index(&self) -> Register {
 		self.index
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn state(&self) -> CodeAsmOpState {
+	pub fn state(&self) -> CodeAsmOpState {
 		self.state
 	}
 }

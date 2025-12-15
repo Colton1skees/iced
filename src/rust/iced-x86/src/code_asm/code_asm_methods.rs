@@ -985,7 +985,7 @@ impl CodeAssembler {
 		self.add_instr(instruction)
 	}
 
-	pub(crate) fn add_instr_with_state(&mut self, mut instruction: Instruction, state: CodeAsmOpState) -> Result<(), IcedError> {
+	pub fn add_instr_with_state(&mut self, mut instruction: Instruction, state: CodeAsmOpState) -> Result<(), IcedError> {
 		if !state.is_default() {
 			if state.is_broadcast() {
 				instruction.set_is_broadcast(true);
@@ -1002,7 +1002,7 @@ impl CodeAssembler {
 		self.add_instr(instruction)
 	}
 
-	pub(crate) fn add_instr(&mut self, mut instruction: Instruction) -> Result<(), IcedError> {
+	pub fn add_instr(&mut self, mut instruction: Instruction) -> Result<(), IcedError> {
 		if !self.current_label.is_empty() && self.defined_anon_label {
 			return Err(IcedError::new("You can't create both an anonymous label and a normal label"));
 		}
@@ -1181,7 +1181,7 @@ impl CodeAssembler {
 	}
 
 	#[inline]
-	pub(crate) fn instruction_prefer_vex(&self) -> bool {
+	pub fn instruction_prefer_vex(&self) -> bool {
 		if (self.prefix_flags & (PrefixFlags::PREFER_VEX | PrefixFlags::PREFER_EVEX)) != 0 {
 			(self.prefix_flags & PrefixFlags::PREFER_VEX) != 0
 		} else {

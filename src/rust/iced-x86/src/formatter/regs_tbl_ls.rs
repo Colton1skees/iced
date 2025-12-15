@@ -11,7 +11,7 @@ use core::convert::TryInto;
 use lazy_static::lazy_static;
 
 lazy_static! {
-	pub(super) static ref REGS_TBL: Box<[FormatterString; IcedConstants::REGISTER_ENUM_COUNT]> = {
+	pub static ref REGS_TBL: Box<[FormatterString; IcedConstants::REGISTER_ENUM_COUNT]> = {
 		let mut v = Vec::with_capacity(IcedConstants::REGISTER_ENUM_COUNT);
 		let mut s = String::with_capacity(MAX_STRING_LENGTH);
 		let mut data = &REGS_DATA[..];

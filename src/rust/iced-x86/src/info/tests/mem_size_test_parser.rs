@@ -13,13 +13,13 @@ use std::io::prelude::*;
 use std::io::{BufReader, Lines};
 use std::path::Path;
 
-pub(super) struct MemorySizeInfoTestParser {
+pub struct MemorySizeInfoTestParser {
 	filename: String,
 	lines: Lines<BufReader<File>>,
 }
 
 impl MemorySizeInfoTestParser {
-	pub(super) fn new(filename: &Path) -> Self {
+	pub fn new(filename: &Path) -> Self {
 		let display_filename = filename.display().to_string();
 		let file = File::open(filename).unwrap_or_else(|_| panic!("Couldn't open file {}", display_filename));
 		let lines = BufReader::new(file).lines();
@@ -44,7 +44,7 @@ impl IntoIterator for MemorySizeInfoTestParser {
 	}
 }
 
-pub(super) struct IntoIter {
+pub struct IntoIter {
 	filename: String,
 	lines: Lines<BufReader<File>>,
 	line_number: u32,

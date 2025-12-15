@@ -10,7 +10,7 @@ use crate::decoder::table_de::{box_opcode_handler, TableDeserializer};
 use alloc::vec::Vec;
 
 #[allow(trivial_casts)]
-pub(super) fn read_handlers(deserializer: &mut TableDeserializer<'_>, result: &mut Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>) {
+pub fn read_handlers(deserializer: &mut TableDeserializer<'_>, result: &mut Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>) {
 	let (decode, handler_ptr): (OpCodeHandlerDecodeFn, *const OpCodeHandler) = match deserializer.read_mvex_op_code_handler_kind() {
 		MvexOpCodeHandlerKind::Invalid => {
 			result.push(get_invalid_handler());

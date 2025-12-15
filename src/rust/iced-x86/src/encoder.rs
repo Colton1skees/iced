@@ -3,7 +3,7 @@
 
 mod encoder_data;
 mod enums;
-pub(crate) mod handlers_table;
+pub mod handlers_table;
 #[cfg(feature = "op_code_info")]
 mod instruction_fmt;
 mod mem_op;
@@ -17,13 +17,13 @@ mod op_code_data;
 mod op_code_fmt;
 mod op_code_handler;
 #[cfg(feature = "op_code_info")]
-pub(crate) mod op_code_tbl;
+pub mod op_code_tbl;
 #[cfg(feature = "op_code_info")]
 mod op_kind_tables;
 mod ops;
 mod ops_tables;
 #[cfg(test)]
-pub(crate) mod tests;
+pub mod tests;
 
 pub use crate::encoder::enums::*;
 use crate::encoder::handlers_table::*;
@@ -133,8 +133,8 @@ pub struct Encoder {
 }
 
 impl Encoder {
-	pub(super) const ERROR_ONLY_1632_BIT_MODE: &'static str = "The instruction can only be used in 16/32-bit mode";
-	pub(super) const ERROR_ONLY_64_BIT_MODE: &'static str = "The instruction can only be used in 64-bit mode";
+	pub const ERROR_ONLY_1632_BIT_MODE: &'static str = "The instruction can only be used in 16/32-bit mode";
+	pub const ERROR_ONLY_64_BIT_MODE: &'static str = "The instruction can only be used in 64-bit mode";
 
 	/// Creates an encoder
 	///
@@ -361,14 +361,14 @@ impl Encoder {
 	}
 
 	#[inline]
-	pub(super) fn set_error_message(&mut self, message: String) {
+	pub fn set_error_message(&mut self, message: String) {
 		if self.error_message.is_empty() {
 			self.error_message = message;
 		}
 	}
 
 	#[inline]
-	pub(super) fn set_error_message_str(&mut self, message: &str) {
+	pub fn set_error_message_str(&mut self, message: &str) {
 		if self.error_message.is_empty() {
 			self.error_message.push_str(message);
 		}
@@ -376,7 +376,7 @@ impl Encoder {
 
 	#[must_use]
 	#[inline]
-	pub(super) fn verify_op_kind(&mut self, operand: u32, expected: OpKind, actual: OpKind) -> bool {
+	pub fn verify_op_kind(&mut self, operand: u32, expected: OpKind, actual: OpKind) -> bool {
 		if expected == actual {
 			true
 		} else {
@@ -394,7 +394,7 @@ impl Encoder {
 
 	#[must_use]
 	#[inline]
-	pub(super) fn verify_register(&mut self, operand: u32, expected: Register, actual: Register) -> bool {
+	pub fn verify_register(&mut self, operand: u32, expected: Register, actual: Register) -> bool {
 		if expected == actual {
 			true
 		} else {
@@ -412,7 +412,7 @@ impl Encoder {
 
 	#[must_use]
 	#[inline]
-	pub(super) fn verify_register_range(&mut self, operand: u32, register: Register, reg_lo: Register, mut reg_hi: Register) -> bool {
+	pub fn verify_register_range(&mut self, operand: u32, register: Register, reg_lo: Register, mut reg_hi: Register) -> bool {
 		// In 16/32-bit mode, only the low 8 regs are used, but callers pass in all 16 (or 32) regs
 		// that are valid in 64-bit mode. Update reg_hi so only the first 8 regs can be used.
 		if self.bitness != 64 && reg_hi as u32 > (reg_lo as u32).wrapping_add(7) {
@@ -439,7 +439,7 @@ impl Encoder {
 		}
 	}
 
-	pub(super) fn add_branch(&mut self, op_kind: OpKind, imm_size: u32, instruction: &Instruction, operand: u32) {
+	pub fn add_branch(&mut self, op_kind: OpKind, imm_size: u32, instruction: &Instruction, operand: u32) {
 		if !self.verify_op_kind(operand, op_kind, instruction.op_kind(operand)) {
 			return;
 		}
@@ -499,7 +499,7 @@ impl Encoder {
 		}
 	}
 
-	pub(super) fn add_branch_x(&mut self, imm_size: u32, instruction: &Instruction, operand: u32) {
+	pub fn add_branch_x(&mut self, imm_size: u32, instruction: &Instruction, operand: u32) {
 		if self.bitness == 64 {
 			if !self.verify_op_kind(operand, OpKind::NearBranch64, instruction.op_kind(operand)) {
 				return;
@@ -547,7 +547,7 @@ impl Encoder {
 		}
 	}
 
-	pub(super) fn add_branch_disp(&mut self, displ_size: u32, instruction: &Instruction, operand: u32) {
+	pub fn add_branch_disp(&mut self, displ_size: u32, instruction: &Instruction, operand: u32) {
 		debug_assert!(displ_size == 2 || displ_size == 4);
 		let op_kind;
 		match displ_size {
@@ -568,7 +568,7 @@ impl Encoder {
 		let _ = self.verify_op_kind(operand, op_kind, instruction.op_kind(operand));
 	}
 
-	pub(super) fn add_far_branch(&mut self, instruction: &Instruction, operand: u32, size: u32) {
+	pub fn add_far_branch(&mut self, instruction: &Instruction, operand: u32, size: u32) {
 		if size == 2 {
 			if !self.verify_op_kind(operand, OpKind::FarBranch16, instruction.op_kind(operand)) {
 				return;
@@ -590,7 +590,7 @@ impl Encoder {
 		}
 	}
 
-	pub(super) fn set_addr_size(&mut self, reg_size: u32) {
+	pub fn set_addr_size(&mut self, reg_size: u32) {
 		debug_assert!(reg_size == 2 || reg_size == 4 || reg_size == 8);
 		if self.bitness == 64 {
 			if reg_size == 2 {
@@ -614,7 +614,7 @@ impl Encoder {
 		}
 	}
 
-	pub(super) fn add_abs_mem(&mut self, instruction: &Instruction, operand: u32) {
+	pub fn add_abs_mem(&mut self, instruction: &Instruction, operand: u32) {
 		self.encoder_flags |= EncoderFlags::DISPL;
 		let op_kind = instruction.op_kind(operand);
 		if op_kind == OpKind::Memory {
@@ -676,7 +676,7 @@ impl Encoder {
 	}
 
 	#[allow(clippy::too_many_arguments)]
-	pub(super) fn add_mod_rm_register(&mut self, instruction: &Instruction, operand: u32, reg_lo: Register, reg_hi: Register) {
+	pub fn add_mod_rm_register(&mut self, instruction: &Instruction, operand: u32, reg_lo: Register, reg_hi: Register) {
 		if !self.verify_op_kind(operand, OpKind::Register, instruction.op_kind(operand)) {
 			return;
 		}
@@ -702,7 +702,7 @@ impl Encoder {
 		self.encoder_flags |= (reg_num & 0x10) << (9 - 4);
 	}
 
-	pub(super) fn add_reg(&mut self, instruction: &Instruction, operand: u32, reg_lo: Register, reg_hi: Register) {
+	pub fn add_reg(&mut self, instruction: &Instruction, operand: u32, reg_lo: Register, reg_hi: Register) {
 		if !self.verify_op_kind(operand, OpKind::Register, instruction.op_kind(operand)) {
 			return;
 		}
@@ -727,14 +727,14 @@ impl Encoder {
 	}
 
 	#[inline]
-	pub(super) fn add_reg_or_mem(
+	pub fn add_reg_or_mem(
 		&mut self, instruction: &Instruction, operand: u32, reg_lo: Register, reg_hi: Register, allow_mem_op: bool, allow_reg_op: bool,
 	) {
 		self.add_reg_or_mem_full(instruction, operand, reg_lo, reg_hi, Register::None, Register::None, allow_mem_op, allow_reg_op);
 	}
 
 	#[allow(clippy::too_many_arguments)]
-	pub(super) fn add_reg_or_mem_full(
+	pub fn add_reg_or_mem_full(
 		&mut self, instruction: &Instruction, operand: u32, reg_lo: Register, reg_hi: Register, vsib_index_reg_lo: Register,
 		vsib_index_reg_hi: Register, allow_mem_op: bool, allow_reg_op: bool,
 	) {
@@ -1445,14 +1445,14 @@ impl Encoder {
 	}
 
 	#[inline]
-	pub(super) fn write_byte_internal(&mut self, value: u32) {
+	pub fn write_byte_internal(&mut self, value: u32) {
 		self.buffer.push(value as u8);
 		self.current_rip = self.current_rip.wrapping_add(1);
 	}
 
 	#[cfg(all(feature = "encoder", feature = "block_encoder"))]
 	#[inline]
-	pub(super) fn position(&self) -> usize {
+	pub fn position(&self) -> usize {
 		self.buffer.len()
 	}
 
@@ -1476,7 +1476,7 @@ impl Encoder {
 
 	#[cfg(all(feature = "encoder", feature = "block_encoder"))]
 	#[inline]
-	pub(super) fn clear_buffer(&mut self) {
+	pub fn clear_buffer(&mut self) {
 		self.buffer.clear()
 	}
 

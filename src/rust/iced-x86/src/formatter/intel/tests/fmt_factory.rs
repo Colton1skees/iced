@@ -23,7 +23,7 @@ fn create_fmt2(symbol_resolver: Option<Box<dyn SymbolResolver>>, options_provide
 	fmt
 }
 
-pub(super) fn create_memdefault() -> Box<IntelFormatter> {
+pub fn create_memdefault() -> Box<IntelFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Default);
 	fmt.options_mut().set_show_branch_size(false);
@@ -33,7 +33,7 @@ pub(super) fn create_memdefault() -> Box<IntelFormatter> {
 	fmt
 }
 
-pub(super) fn create_memalways() -> Box<IntelFormatter> {
+pub fn create_memalways() -> Box<IntelFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Always);
 	fmt.options_mut().set_show_branch_size(true);
@@ -43,7 +43,7 @@ pub(super) fn create_memalways() -> Box<IntelFormatter> {
 	fmt
 }
 
-pub(super) fn create_memminimum() -> Box<IntelFormatter> {
+pub fn create_memminimum() -> Box<IntelFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Minimal);
 	fmt.options_mut().set_show_branch_size(true);
@@ -53,7 +53,7 @@ pub(super) fn create_memminimum() -> Box<IntelFormatter> {
 	fmt
 }
 
-pub(super) fn create() -> Box<IntelFormatter> {
+pub fn create() -> Box<IntelFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Always);
 	fmt.options_mut().set_show_branch_size(true);
@@ -61,7 +61,7 @@ pub(super) fn create() -> Box<IntelFormatter> {
 	fmt
 }
 
-pub(super) fn create_options() -> Box<IntelFormatter> {
+pub fn create_options() -> Box<IntelFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Default);
 	fmt.options_mut().set_show_branch_size(false);
@@ -70,11 +70,11 @@ pub(super) fn create_options() -> Box<IntelFormatter> {
 	fmt
 }
 
-pub(super) fn create_registers() -> Box<IntelFormatter> {
+pub fn create_registers() -> Box<IntelFormatter> {
 	create_fmt()
 }
 
-pub(super) fn create_numbers() -> Box<IntelFormatter> {
+pub fn create_numbers() -> Box<IntelFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_uppercase_hex(true);
 	fmt.options_mut().set_hex_prefix("");
@@ -88,7 +88,7 @@ pub(super) fn create_numbers() -> Box<IntelFormatter> {
 	fmt
 }
 
-pub(super) fn create_resolver(symbol_resolver: Box<dyn SymbolResolver>) -> Box<IntelFormatter> {
+pub fn create_resolver(symbol_resolver: Box<dyn SymbolResolver>) -> Box<IntelFormatter> {
 	let mut fmt = create_fmt2(Some(symbol_resolver), None);
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Default);
 	fmt.options_mut().set_show_branch_size(false);

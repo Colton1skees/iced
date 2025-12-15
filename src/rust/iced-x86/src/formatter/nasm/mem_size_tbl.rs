@@ -9,9 +9,9 @@ use alloc::vec::Vec;
 use core::convert::TryInto;
 use lazy_static::lazy_static;
 
-pub(super) struct Info {
-	pub(super) keyword: &'static FormatterString,
-	pub(super) bcst_to: &'static FormatterString,
+pub struct Info {
+	pub keyword: &'static FormatterString,
+	pub bcst_to: &'static FormatterString,
 }
 
 // GENERATOR-BEGIN: BcstTo
@@ -241,7 +241,7 @@ static MEM_SIZE_TBL_DATA: [u8; 162] = [
 // GENERATOR-END: MemorySizes
 
 lazy_static! {
-	pub(super) static ref MEM_SIZE_TBL: Box<[Info; IcedConstants::MEMORY_SIZE_ENUM_COUNT]> = {
+	pub static ref MEM_SIZE_TBL: Box<[Info; IcedConstants::MEMORY_SIZE_ENUM_COUNT]> = {
 		let mut v = Vec::with_capacity(IcedConstants::MEMORY_SIZE_ENUM_COUNT);
 		let c = &*FORMATTER_CONSTANTS;
 		for (i, &mem_keywords) in MEM_SIZE_TBL_DATA.iter().enumerate() {

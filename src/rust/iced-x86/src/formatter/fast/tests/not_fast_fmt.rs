@@ -7,7 +7,7 @@ use crate::{DefaultFastFormatterTraitOptions, FastFormatterOptions, SpecializedF
 // paths that aren't tested completely. We create a new FastFormatter with that const
 // set to false so these new paths are tested.
 
-pub(super) struct NotFastFormatterTraitOptions;
+pub struct NotFastFormatterTraitOptions;
 impl SpecializedFormatterTraitOptions for NotFastFormatterTraitOptions {
 	const __IS_FAST_FORMATTER: bool = false;
 	const ENABLE_SYMBOL_RESOLVER: bool = DefaultFastFormatterTraitOptions::ENABLE_SYMBOL_RESOLVER;

@@ -201,7 +201,7 @@ const MAX_MEMORY_SIZE_STR_LEN: usize = 16;
 // GENERATOR-END: MemorySizes
 
 lazy_static! {
-	pub(super) static ref MEM_SIZE_TBL: Box<[FastStringMemorySize; IcedConstants::MEMORY_SIZE_ENUM_COUNT]> = {
+	pub static ref MEM_SIZE_TBL: Box<[FastStringMemorySize; IcedConstants::MEMORY_SIZE_ENUM_COUNT]> = {
 		// If this fails, update the FastStringMemorySize type in fast.rs
 		const _: () = assert!(MAX_MEMORY_SIZE_STR_LEN <= FastStringMemorySize::SIZE);
 		const _: () = assert!(MAX_MEMORY_SIZE_STR_LEN > FastStringMemorySize::SIZE - 4);

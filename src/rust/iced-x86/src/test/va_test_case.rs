@@ -5,21 +5,21 @@ use crate::Register;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-pub(crate) struct VARegisterValue {
-	pub(crate) register: Register,
-	pub(crate) element_index: usize,
-	pub(crate) element_size: usize,
-	pub(crate) value: u64,
+pub struct VARegisterValue {
+	pub register: Register,
+	pub element_index: usize,
+	pub element_size: usize,
+	pub value: u64,
 }
 
-pub(crate) struct VirtualAddressTestCase {
-	pub(crate) bitness: u32,
-	pub(crate) hex_bytes: String,
-	pub(crate) decoder_options: u32,
-	pub(crate) operand: i32,
+pub struct VirtualAddressTestCase {
+	pub bitness: u32,
+	pub hex_bytes: String,
+	pub decoder_options: u32,
+	pub operand: i32,
 	#[allow(dead_code)]
-	pub(crate) used_mem_index: i32,
-	pub(crate) element_index: usize,
-	pub(crate) expected_value: u64,
-	pub(crate) register_values: Vec<VARegisterValue>,
+	pub used_mem_index: i32,
+	pub element_index: usize,
+	pub expected_value: u64,
+	pub register_values: Vec<VARegisterValue>,
 }

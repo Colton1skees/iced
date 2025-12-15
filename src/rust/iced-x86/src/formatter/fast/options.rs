@@ -23,7 +23,7 @@ pub struct FastFormatterOptions {
 impl FastFormatterOptions {
 	#[must_use]
 	#[inline]
-	pub(super) const fn new() -> Self {
+	pub const fn new() -> Self {
 		Self { options1: Flags1::USE_PSEUDO_OPS | Flags1::UPPERCASE_HEX }
 	}
 

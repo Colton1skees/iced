@@ -1,26 +1,26 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2018-present iced project and contributors
 
-pub(crate) mod enums;
+pub mod enums;
 mod instr_infos;
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(super) mod misc;
-pub(super) mod misc2;
+pub mod misc;
+pub mod misc2;
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(super) mod mnemonic_opts_parser;
+pub mod mnemonic_opts_parser;
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(super) mod number;
-pub(super) mod opt_value;
-pub(super) mod options;
+pub mod number;
+pub mod opt_value;
+pub mod options;
 mod options_parser;
-pub(super) mod options_test_case_parser;
-pub(super) mod opts_info;
+pub mod options_test_case_parser;
+pub mod opts_info;
 mod opts_infos;
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(super) mod registers;
-pub(super) mod sym_res;
-pub(super) mod sym_res_test_case;
-pub(super) mod sym_res_test_parser;
+pub mod registers;
+pub mod sym_res;
+pub mod sym_res_test_case;
+pub mod sym_res_test_parser;
 
 #[cfg(feature = "encoder")]
 use crate::encoder::tests::non_decoded_tests;
@@ -53,7 +53,7 @@ fn get_lines_ignore_comments(filename: &Path) -> Vec<String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(super) fn formatter_test(bitness: u32, dir: &str, filename: &str, is_misc: bool, fmt_factory: fn() -> Box<dyn Formatter>) {
+pub fn formatter_test(bitness: u32, dir: &str, filename: &str, is_misc: bool, fmt_factory: fn() -> Box<dyn Formatter>) {
 	let (infos, ignored) = get_infos(bitness, is_misc);
 	let lines = filter_removed_code_tests(get_formatted_lines(bitness, dir, filename), ignored);
 	if infos.len() != lines.len() {
@@ -65,7 +65,7 @@ pub(super) fn formatter_test(bitness: u32, dir: &str, filename: &str, is_misc: b
 }
 
 #[cfg(feature = "fast_fmt")]
-pub(super) fn formatter_test_fast<TraitOptions: SpecializedFormatterTraitOptions>(
+pub fn formatter_test_fast<TraitOptions: SpecializedFormatterTraitOptions>(
 	bitness: u32, dir: &str, filename: &str, is_misc: bool, fmt_factory: fn() -> Box<SpecializedFormatter<TraitOptions>>,
 ) {
 	let (infos, ignored) = get_infos(bitness, is_misc);
@@ -80,7 +80,7 @@ pub(super) fn formatter_test_fast<TraitOptions: SpecializedFormatterTraitOptions
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
 #[cfg(feature = "encoder")]
-pub(super) fn formatter_test_nondec(bitness: u32, dir: &str, filename: &str, fmt_factory: fn() -> Box<dyn Formatter>) {
+pub fn formatter_test_nondec(bitness: u32, dir: &str, filename: &str, fmt_factory: fn() -> Box<dyn Formatter>) {
 	let instrs = non_decoded_tests::get_infos(bitness);
 	let lines = get_formatted_lines(bitness, dir, filename);
 	if instrs.len() != instrs.len() {
@@ -93,7 +93,7 @@ pub(super) fn formatter_test_nondec(bitness: u32, dir: &str, filename: &str, fmt
 
 #[cfg(feature = "fast_fmt")]
 #[cfg(feature = "encoder")]
-pub(super) fn formatter_test_nondec_fast<TraitOptions: SpecializedFormatterTraitOptions>(
+pub fn formatter_test_nondec_fast<TraitOptions: SpecializedFormatterTraitOptions>(
 	bitness: u32, dir: &str, filename: &str, fmt_factory: fn() -> Box<SpecializedFormatter<TraitOptions>>,
 ) {
 	let instrs = non_decoded_tests::get_infos(bitness);

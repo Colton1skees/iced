@@ -14,7 +14,7 @@ use core::fmt::Write;
 #[derive(Copy, Clone, Eq, PartialEq)]
 #[allow(non_camel_case_types)]
 #[allow(dead_code)]
-pub(crate) enum LKind {
+pub enum LKind {
 	None,
 	/// .128, .256, .512
 	L128,
@@ -44,7 +44,7 @@ impl Default for LKind {
 }
 // GENERATOR-END: LKind
 
-pub(super) struct OpCodeFormatter<'a, 'b> {
+pub struct OpCodeFormatter<'a, 'b> {
 	op_code: &'a OpCodeInfo,
 	sb: &'b mut String,
 	#[allow(dead_code)]
@@ -53,11 +53,11 @@ pub(super) struct OpCodeFormatter<'a, 'b> {
 }
 
 impl<'a, 'b> OpCodeFormatter<'a, 'b> {
-	pub(super) fn new(op_code: &'a OpCodeInfo, sb: &'b mut String, lkind: LKind, has_modrm_info: bool) -> OpCodeFormatter<'a, 'b> {
+	pub fn new(op_code: &'a OpCodeInfo, sb: &'b mut String, lkind: LKind, has_modrm_info: bool) -> OpCodeFormatter<'a, 'b> {
 		Self { op_code, sb, lkind, has_modrm_info }
 	}
 
-	pub(super) fn format(&mut self) -> String {
+	pub fn format(&mut self) -> String {
 		if !self.op_code.is_instruction() {
 			match self.op_code.code() {
 				// GENERATOR-BEGIN: OpCodeFmtNotInstructionString

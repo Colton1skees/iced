@@ -40,7 +40,7 @@ mod strings_data;
 mod strings_tbl;
 mod symres;
 #[cfg(test)]
-pub(crate) mod tests;
+pub mod tests;
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
 pub use crate::formatter::enums::*;
@@ -92,7 +92,7 @@ fn r64_to_r32(reg: Register) -> Register {
 
 #[derive(Debug, Default, Clone)]
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-struct FormatterString {
+pub struct FormatterString {
 	lower: String,
 	upper: String,
 }

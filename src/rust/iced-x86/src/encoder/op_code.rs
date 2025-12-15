@@ -81,7 +81,7 @@ pub struct OpCodeInfo {
 
 impl OpCodeInfo {
 	#[allow(unused_mut)]
-	pub(super) fn new(code: Code, enc_flags1: u32, enc_flags2: u32, enc_flags3: u32, opc_flags1: u32, opc_flags2: u32, sb: &mut String) -> Self {
+	pub fn new(code: Code, enc_flags1: u32, enc_flags2: u32, enc_flags3: u32, opc_flags1: u32, opc_flags2: u32, sb: &mut String) -> Self {
 		let mut flags = Flags::NONE;
 		let op_code = (enc_flags2 >> EncFlags2::OP_CODE_SHIFT) as u16;
 

@@ -4,6 +4,6 @@
 mod instr_misc;
 mod reg;
 mod va;
-pub(crate) mod va_test_case;
-pub(crate) mod va_test_cases;
+pub mod va_test_case;
+pub mod va_test_cases;
 mod va_test_parser;

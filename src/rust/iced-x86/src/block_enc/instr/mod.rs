@@ -34,21 +34,21 @@ use core::fmt::Display;
 //
 // The old code used Rc<RefCell<dyn Instr>> but it was slower. Converting it to Box<dyn Instr> resulted in
 // ~28% less execution time when encoding a lot of instructions.
-pub(super) struct InstrContext<'a> {
-	pub(super) block: &'a mut Block,
-	pub(super) all_ips: &'a mut [u64],
-	pub(super) ip: u64,
+pub struct InstrContext<'a> {
+	pub block: &'a mut Block,
+	pub all_ips: &'a mut [u64],
+	pub ip: u64,
 }
 
 // Data common among all `Instr` impls. It eliminates many slow virtual calls to getters.
-pub(super) struct InstrBase {
-	pub(super) size: u32,
-	pub(super) orig_ip: u64,
+pub struct InstrBase {
+	pub size: u32,
+	pub orig_ip: u64,
 	// If it can't be optimized, this will be set to true
-	pub(super) done: bool,
+	pub done: bool,
 }
 
-pub(super) trait Instr {
+pub trait Instr {
 	fn get_target_instr(&mut self) -> (&mut TargetInstr, u64);
 
 	/// Returns `true` if the instruction was updated to a shorter instruction, `false` if nothing changed
@@ -66,7 +66,7 @@ fn correct_diff(in_block: bool, diff: i64, gained: u64) -> i64 {
 	}
 }
 
-pub(super) enum TargetInstr {
+pub enum TargetInstr {
 	Uninitialized,
 	Instruction(usize),
 	Address(u64),
@@ -81,17 +81,17 @@ impl Default for TargetInstr {
 
 impl TargetInstr {
 	#[inline]
-	pub(super) const fn new_instr(instr_index: usize) -> Self {
+	pub const fn new_instr(instr_index: usize) -> Self {
 		TargetInstr::Instruction(instr_index)
 	}
 
 	#[inline]
-	pub(super) const fn new_address(address: u64) -> Self {
+	pub const fn new_address(address: u64) -> Self {
 		TargetInstr::Address(address)
 	}
 
 	#[inline]
-	pub(super) const fn new_owner() -> Self {
+	pub const fn new_owner() -> Self {
 		TargetInstr::IsOwner
 	}
 
@@ -115,7 +115,7 @@ impl TargetInstr {
 	}
 }
 
-pub(super) struct InstrUtils;
+pub struct InstrUtils;
 impl InstrUtils {
 	// 6 = FF 15 XXXXXXXX = call qword ptr [rip+mem_target]
 	const CALL_OR_JMP_POINTER_DATA_INSTRUCTION_SIZE64: u32 = 6;
@@ -131,7 +131,7 @@ impl InstrUtils {
 	}
 
 	#[allow(unexpected_cfgs)]
-	pub(super) fn create(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Box<dyn Instr> {
+	pub fn create(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Box<dyn Instr> {
 		#[cfg_attr(feature = "cargo-fmt", rustfmt::skip)]
 		match instruction.code() {
 			// GENERATOR-BEGIN: JccInstr

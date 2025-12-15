@@ -12,12 +12,12 @@ use std::fs::File;
 use std::io::prelude::*;
 use std::io::BufReader;
 
-pub(super) struct InstructionInfo {
-	pub(super) bitness: u32,
-	pub(super) hex_bytes: String,
-	pub(super) ip: u64,
-	pub(super) code: Code,
-	pub(super) options: u32,
+pub struct InstructionInfo {
+	pub bitness: u32,
+	pub hex_bytes: String,
+	pub ip: u64,
+	pub code: Code,
+	pub options: u32,
 }
 
 lazy_static! {
@@ -40,7 +40,7 @@ lazy_static! {
 	static ref INFOS_MISC_64: (Vec<InstructionInfo>, HashSet<u32>) = read_infos(64, true);
 }
 
-pub(super) fn get_infos(bitness: u32, is_misc: bool) -> &'static (Vec<InstructionInfo>, HashSet<u32>) {
+pub fn get_infos(bitness: u32, is_misc: bool) -> &'static (Vec<InstructionInfo>, HashSet<u32>) {
 	if is_misc {
 		match bitness {
 			16 => &INFOS_MISC_16,
@@ -114,7 +114,7 @@ fn read_next_info(bitness: u32, line: String) -> Result<Option<InstructionInfo>,
 	Ok(Some(InstructionInfo { bitness, hex_bytes: String::from(hex_bytes), ip, code, options }))
 }
 
-pub(super) fn get_formatted_lines(bitness: u32, dir: &str, file_part: &str) -> Vec<String> {
+pub fn get_formatted_lines(bitness: u32, dir: &str, file_part: &str) -> Vec<String> {
 	let mut filename = get_formatter_unit_tests_dir();
 	filename.push(dir);
 	filename.push(format!("Test{}_{}.txt", bitness, file_part));

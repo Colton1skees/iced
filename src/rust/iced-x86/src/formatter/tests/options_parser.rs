@@ -7,7 +7,7 @@ use crate::test_utils::from_str_conv::*;
 use alloc::string::String;
 use alloc::vec::Vec;
 
-pub(super) fn parse_option(key_value: &str) -> Result<(OptionsProps, OptionValue), String> {
+pub fn parse_option(key_value: &str) -> Result<(OptionsProps, OptionValue), String> {
 	let kv_parts: Vec<_> = key_value.trim().splitn(2, '=').collect();
 	if kv_parts.len() != 2 {
 		return Err(format!("Expected key=value: '{}'", key_value));

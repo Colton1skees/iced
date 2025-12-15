@@ -14,7 +14,7 @@ enum InstrKind {
 	Uninitialized,
 }
 
-pub(super) struct IpRelMemOpInstr {
+pub struct IpRelMemOpInstr {
 	instruction: Instruction,
 	instr_kind: InstrKind,
 	eip_instruction_size: u8,
@@ -23,7 +23,7 @@ pub(super) struct IpRelMemOpInstr {
 }
 
 impl IpRelMemOpInstr {
-	pub(super) fn new(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Self {
+	pub fn new(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Self {
 		debug_assert!(instruction.is_ip_rel_memory_operand());
 
 		let mut instr_copy = *instruction;

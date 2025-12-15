@@ -42,13 +42,13 @@ pub struct AsmRegister8 {
 impl AsmRegister8 {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 }
@@ -97,13 +97,13 @@ pub struct AsmRegister16 {
 impl AsmRegister16 {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 }
@@ -152,19 +152,19 @@ pub struct AsmRegister32 {
 impl AsmRegister32 {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register, state: CodeAsmOpState::new() }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn state(&self) -> CodeAsmOpState {
+	pub fn state(&self) -> CodeAsmOpState {
 		self.state
 	}
 
@@ -317,19 +317,19 @@ pub struct AsmRegister64 {
 impl AsmRegister64 {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register, state: CodeAsmOpState::new() }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn state(&self) -> CodeAsmOpState {
+	pub fn state(&self) -> CodeAsmOpState {
 		self.state
 	}
 
@@ -482,13 +482,13 @@ pub struct AsmRegisterSegment {
 impl AsmRegisterSegment {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 }
@@ -537,13 +537,13 @@ pub struct AsmRegisterCr {
 impl AsmRegisterCr {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 }
@@ -592,13 +592,13 @@ pub struct AsmRegisterDr {
 impl AsmRegisterDr {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 }
@@ -647,13 +647,13 @@ pub struct AsmRegisterTr {
 impl AsmRegisterTr {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 }
@@ -702,13 +702,13 @@ pub struct AsmRegisterSt {
 impl AsmRegisterSt {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 }
@@ -757,13 +757,13 @@ pub struct AsmRegisterMm {
 impl AsmRegisterMm {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 }
@@ -812,19 +812,19 @@ pub struct AsmRegisterXmm {
 impl AsmRegisterXmm {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register, state: CodeAsmOpState::new() }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn state(&self) -> CodeAsmOpState {
+	pub fn state(&self) -> CodeAsmOpState {
 		self.state
 	}
 
@@ -977,19 +977,19 @@ pub struct AsmRegisterYmm {
 impl AsmRegisterYmm {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register, state: CodeAsmOpState::new() }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn state(&self) -> CodeAsmOpState {
+	pub fn state(&self) -> CodeAsmOpState {
 		self.state
 	}
 
@@ -1142,19 +1142,19 @@ pub struct AsmRegisterZmm {
 impl AsmRegisterZmm {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register, state: CodeAsmOpState::new() }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn state(&self) -> CodeAsmOpState {
+	pub fn state(&self) -> CodeAsmOpState {
 		self.state
 	}
 
@@ -1307,13 +1307,13 @@ pub struct AsmRegisterTmm {
 impl AsmRegisterTmm {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 }
@@ -1362,19 +1362,19 @@ pub struct AsmRegisterK {
 impl AsmRegisterK {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register, state: CodeAsmOpState::new() }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn state(&self) -> CodeAsmOpState {
+	pub fn state(&self) -> CodeAsmOpState {
 		self.state
 	}
 
@@ -1527,13 +1527,13 @@ pub struct AsmRegisterBnd {
 impl AsmRegisterBnd {
 	#[must_use]
 	#[inline]
-	pub(crate) const fn new(register: Register) -> Self {
+	pub const fn new(register: Register) -> Self {
 		Self { register }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn register(&self) -> Register {
+	pub fn register(&self) -> Register {
 		self.register
 	}
 }

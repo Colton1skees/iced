@@ -8,7 +8,7 @@ use core::fmt;
 #[derive(Copy, Clone, Eq, PartialEq)]
 #[allow(non_camel_case_types)]
 #[allow(dead_code)]
-pub(crate) enum SerializedDataKind {
+pub enum SerializedDataKind {
 	HandlerReference,
 	ArrayReference,
 }
@@ -36,7 +36,7 @@ impl Default for SerializedDataKind {
 #[derive(Copy, Clone, Eq, PartialEq)]
 #[allow(non_camel_case_types)]
 #[allow(dead_code)]
-pub(crate) enum LegacyOpCodeHandlerKind {
+pub enum LegacyOpCodeHandlerKind {
 	Bitness,
 	Bitness_DontReadModRM,
 	Invalid,
@@ -491,7 +491,7 @@ impl Default for LegacyOpCodeHandlerKind {
 #[allow(non_camel_case_types)]
 #[cfg(not(feature = "no_evex"))]
 #[allow(dead_code)]
-pub(crate) enum EvexOpCodeHandlerKind {
+pub enum EvexOpCodeHandlerKind {
 	Invalid,
 	Invalid2,
 	Dup,
@@ -673,7 +673,7 @@ impl Default for EvexOpCodeHandlerKind {
 #[allow(non_camel_case_types)]
 #[cfg(feature = "mvex")]
 #[allow(dead_code)]
-pub(crate) enum MvexOpCodeHandlerKind {
+pub enum MvexOpCodeHandlerKind {
 	Invalid,
 	Invalid2,
 	Dup,
@@ -747,7 +747,7 @@ impl Default for MvexOpCodeHandlerKind {
 #[allow(non_camel_case_types)]
 #[cfg(any(not(feature = "no_vex"), not(feature = "no_xop")))]
 #[allow(dead_code)]
-pub(crate) enum VexOpCodeHandlerKind {
+pub enum VexOpCodeHandlerKind {
 	Invalid,
 	Invalid2,
 	Dup,

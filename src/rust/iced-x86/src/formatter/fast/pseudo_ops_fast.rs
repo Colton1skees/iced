@@ -10,7 +10,7 @@ use lazy_static::lazy_static;
 
 use super::mk_const_fast_str;
 
-pub(super) fn get_pseudo_ops(kind: PseudoOpsKind) -> &'static Vec<FastStringMnemonic> {
+pub fn get_pseudo_ops(kind: PseudoOpsKind) -> &'static Vec<FastStringMnemonic> {
 	let pseudo_ops = &*PSEUDO_OPS;
 	match kind {
 		PseudoOpsKind::cmpps => &pseudo_ops.cmpps,

@@ -23,11 +23,11 @@ pub trait FormatterOptionsProvider {
 	);
 }
 
-pub(super) struct FormatterOperandOptionsFlags;
+pub struct FormatterOperandOptionsFlags;
 impl FormatterOperandOptionsFlags {
 	#[cfg(any(feature = "intel", feature = "masm", feature = "nasm"))]
-	pub(super) const NONE: u32 = 0x0000_0000;
-	pub(super) const NO_BRANCH_SIZE: u32 = 0x0000_0001;
+	pub const NONE: u32 = 0x0000_0000;
+	pub const NO_BRANCH_SIZE: u32 = 0x0000_0001;
 	const RIP_RELATIVE_ADDRESSES: u32 = 0x0000_0002;
 	const MEMORY_SIZE_SHIFT: u32 = 30;
 	const MEMORY_SIZE_MASK: u32 = 3 << FormatterOperandOptionsFlags::MEMORY_SIZE_SHIFT;
@@ -43,13 +43,13 @@ impl FormatterOperandOptions {
 	#[cfg(any(feature = "intel", feature = "masm", feature = "nasm"))]
 	#[must_use]
 	#[inline]
-	pub(super) const fn new(flags: u32) -> Self {
+	pub const fn new(flags: u32) -> Self {
 		Self { flags }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(super) const fn with_memory_size_options(options: MemorySizeOptions) -> Self {
+	pub const fn with_memory_size_options(options: MemorySizeOptions) -> Self {
 		Self { flags: (options as u32) << FormatterOperandOptionsFlags::MEMORY_SIZE_SHIFT }
 	}
 

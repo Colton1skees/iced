@@ -6,7 +6,7 @@ use lazy_static::lazy_static;
 use std::collections::HashMap;
 
 lazy_static! {
-	pub(super) static ref TO_REGISTER_HASH: HashMap<&'static str, Register> = create_reg_map();
+	pub static ref TO_REGISTER_HASH: HashMap<&'static str, Register> = create_reg_map();
 }
 
 #[allow(deprecated)]

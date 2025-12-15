@@ -112,7 +112,7 @@ This method produces the following output:
 00007FFAC46ACDE0 33FF                 xor       edi,edi
 */
 #[allow(dead_code)]
-pub(crate) fn how_to_disassemble() {
+pub fn how_to_disassemble() {
     let bytes = EXAMPLE_CODE;
     let mut decoder =
         Decoder::with_ip(EXAMPLE_CODE_BITNESS, bytes, EXAMPLE_CODE_RIP, DecoderOptions::NONE);
@@ -190,7 +190,7 @@ features = ["code_asm"]
 use iced_x86::code_asm::*;
 
 #[allow(dead_code)]
-pub(crate) fn how_to_use_code_assembler() -> Result<(), IcedError> {
+pub fn how_to_use_code_assembler() -> Result<(), IcedError> {
     let mut a = CodeAssembler::new(64)?;
 
     // Anytime you add something to a register (or subtract from it), you create a
@@ -304,7 +304,7 @@ impl SymbolResolver for MySymbolResolver {
 }
 
 #[allow(dead_code)]
-pub(crate) fn how_to_resolve_symbols() {
+pub fn how_to_resolve_symbols() {
     let bytes = b"\x48\x8B\x8A\xA5\x5A\xA5\x5A";
     let mut decoder = Decoder::new(64, bytes, DecoderOptions::NONE);
     let instr = decoder.decode();
@@ -362,7 +362,7 @@ impl FormatterOutput for MyFormatterOutput {
 }
 
 #[allow(dead_code)]
-pub(crate) fn how_to_colorize_text() {
+pub fn how_to_colorize_text() {
     let bytes = EXAMPLE_CODE;
     let mut decoder =
         Decoder::with_ip(EXAMPLE_CODE_BITNESS, bytes, EXAMPLE_CODE_RIP, DecoderOptions::NONE);
@@ -463,7 +463,7 @@ Moved code:
 00007FFAC48ACDB0 jmp 00007FFAC46ACDB0h
 */
 #[allow(dead_code)]
-pub(crate) fn how_to_move_code() -> Result<(), IcedError> {
+pub fn how_to_move_code() -> Result<(), IcedError> {
     let example_code = EXAMPLE_CODE.to_vec();
     println!("Original code:");
     disassemble(&example_code, EXAMPLE_CODE_RIP);
@@ -822,7 +822,7 @@ This method produces the following output:
     Used reg: RDI:Write
 */
 #[allow(dead_code)]
-pub(crate) fn how_to_get_instruction_info() {
+pub fn how_to_get_instruction_info() {
     let mut decoder = Decoder::with_ip(
         EXAMPLE_CODE_BITNESS,
         EXAMPLE_CODE,
@@ -1004,7 +1004,7 @@ static EXAMPLE_CODE: &[u8] = &[
 use iced_x86::{Decoder, DecoderOptions, Register};
 
 #[allow(dead_code)]
-pub(crate) fn how_to_get_virtual_address() {
+pub fn how_to_get_virtual_address() {
     // add [rdi+r12*8-5AA5EDCCh],esi
     let bytes = b"\x42\x01\xB4\xE7\x34\x12\x5A\xA5";
     let mut decoder = Decoder::new(64, bytes, DecoderOptions::NONE);
@@ -1041,7 +1041,7 @@ This method produces the following output:
 731E0A19 altinst
 */
 #[allow(dead_code)]
-pub(crate) fn how_to_disassemble_old_instrs() {
+pub fn how_to_disassemble_old_instrs() {
     #[rustfmt::skip]
     let bytes = &[
         // bndmov bnd1,[eax]
@@ -1107,7 +1107,7 @@ use iced_x86::{
 };
 
 #[allow(dead_code)]
-pub(crate) fn how_to_disassemble_really_fast() {
+pub fn how_to_disassemble_really_fast() {
     struct MyTraitOptions;
     impl SpecializedFormatterTraitOptions for MyTraitOptions {
         // If you never create a db/dw/dd/dq 'instruction', we don't need this feature.
@@ -1163,7 +1163,7 @@ use iced_x86::{
 };
 
 #[allow(dead_code)]
-pub(crate) fn how_to_encode_instructions() -> Result<(), IcedError> {
+pub fn how_to_encode_instructions() -> Result<(), IcedError> {
     let bitness = 64;
 
     // All created instructions get an IP of 0. The label id is just an IP.

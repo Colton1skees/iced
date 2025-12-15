@@ -33,7 +33,7 @@ impl Default for RelocKind {
 }
 #[allow(non_camel_case_types)]
 #[allow(dead_code)]
-pub(crate) type RelocKindUnderlyingType = ();
+pub type RelocKindUnderlyingType = ();
 #[rustfmt::skip]
 impl RelocKind {
 	/// Iterates over all `RelocKind` enum values

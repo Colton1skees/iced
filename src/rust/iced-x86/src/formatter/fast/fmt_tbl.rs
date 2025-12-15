@@ -16,7 +16,7 @@ use lazy_static::lazy_static;
 const _: () = assert!(MAX_STRING_LEN <= FastStringMnemonic::SIZE);
 
 lazy_static! {
-	pub(super) static ref FMT_DATA: FmtTableData = read();
+	pub static ref FMT_DATA: FmtTableData = read();
 }
 
 fn get_strings_table() -> Vec<FastStringMnemonic> {

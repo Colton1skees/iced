@@ -16,7 +16,7 @@ enum InstrKind {
 	Uninitialized,
 }
 
-pub(super) struct SimpleBranchInstr {
+pub struct SimpleBranchInstr {
 	bitness: u8,
 	instruction: Instruction,
 	target_instr: TargetInstr,
@@ -30,7 +30,7 @@ pub(super) struct SimpleBranchInstr {
 }
 
 impl SimpleBranchInstr {
-	pub(super) fn new(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Self {
+	pub fn new(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Self {
 		let mut instr_kind = InstrKind::Uninitialized;
 		let mut instr_copy;
 		let native_code;

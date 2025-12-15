@@ -7,20 +7,20 @@ use std::io::prelude::*;
 use std::io::BufReader;
 use std::path::Path;
 
-pub(crate) trait SectionFileLineHandler {
+pub trait SectionFileLineHandler {
 	fn line(&mut self, id: u32, line: &str) -> Result<(), String>;
 }
 
-pub(crate) struct SectionFileReader<'a> {
+pub struct SectionFileReader<'a> {
 	infos: &'a [(&'a str, u32)],
 }
 
 impl<'a> SectionFileReader<'a> {
-	pub(crate) fn new(infos: &'a [(&'a str, u32)]) -> Self {
+	pub fn new(infos: &'a [(&'a str, u32)]) -> Self {
 		Self { infos }
 	}
 
-	pub(crate) fn read<T: SectionFileLineHandler>(&mut self, filename: &Path, handler: &mut T) {
+	pub fn read<T: SectionFileLineHandler>(&mut self, filename: &Path, handler: &mut T) {
 		let display_filename = filename.display().to_string();
 		let file = File::open(filename).unwrap_or_else(|_| panic!("Couldn't open file {}", display_filename));
 		let mut current_section_info: (&str, u32) = ("", u32::MAX);

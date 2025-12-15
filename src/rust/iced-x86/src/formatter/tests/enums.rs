@@ -8,7 +8,7 @@ use core::fmt;
 #[derive(Copy, Clone, Eq, PartialEq, Ord, PartialOrd, Hash)]
 #[allow(non_camel_case_types)]
 #[allow(dead_code)]
-pub(crate) enum OptionsProps {
+pub enum OptionsProps {
 	AddLeadingZeroToHexNumbers,
 	AlwaysShowScale,
 	AlwaysShowSegmentRegister,

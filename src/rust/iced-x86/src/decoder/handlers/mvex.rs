@@ -88,14 +88,14 @@ fn get_tuple_type(lut: MvexTupleTypeLutKind, sss: u32) -> TupleType {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_EH {
+pub struct OpCodeHandler_EH {
 	has_modrm: bool,
 	handlers: [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 2],
 }
 
 impl OpCodeHandler_EH {
 	#[inline]
-	pub(in crate::decoder) fn new(
+	pub fn new(
 		handler_eh0: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), handler_eh1: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 	) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!is_null_instance_handler(handler_eh0.1));
@@ -113,14 +113,14 @@ impl OpCodeHandler_EH {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_M {
+pub struct OpCodeHandler_MVEX_M {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_M {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(get_mvex_info(code).ignores_op_mask_register());
 		debug_assert!(!get_mvex_info(code).can_use_eviction_hint());
 		debug_assert!(get_mvex_info(code).ignores_eviction_hint());
@@ -149,14 +149,14 @@ impl OpCodeHandler_MVEX_M {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_MV {
+pub struct OpCodeHandler_MVEX_MV {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_MV {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!get_mvex_info(code).ignores_op_mask_register());
 		(OpCodeHandler_MVEX_MV::decode, Self { has_modrm: true, code })
 	}
@@ -189,14 +189,14 @@ impl OpCodeHandler_MVEX_MV {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_VW {
+pub struct OpCodeHandler_MVEX_VW {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_VW {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!get_mvex_info(code).ignores_op_mask_register());
 		debug_assert!(get_mvex_info(code).can_use_eviction_hint());
 		debug_assert!(!get_mvex_info(code).ignores_eviction_hint());
@@ -231,14 +231,14 @@ impl OpCodeHandler_MVEX_VW {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_HWIb {
+pub struct OpCodeHandler_MVEX_HWIb {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_HWIb {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!get_mvex_info(code).ignores_op_mask_register());
 		debug_assert!(get_mvex_info(code).can_use_eviction_hint());
 		debug_assert!(!get_mvex_info(code).ignores_eviction_hint());
@@ -269,14 +269,14 @@ impl OpCodeHandler_MVEX_HWIb {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_VWIb {
+pub struct OpCodeHandler_MVEX_VWIb {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_VWIb {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!get_mvex_info(code).ignores_op_mask_register());
 		debug_assert!(get_mvex_info(code).can_use_eviction_hint());
 		debug_assert!(!get_mvex_info(code).ignores_eviction_hint());
@@ -313,14 +313,14 @@ impl OpCodeHandler_MVEX_VWIb {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_VHW {
+pub struct OpCodeHandler_MVEX_VHW {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_VHW {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!get_mvex_info(code).ignores_op_mask_register());
 		debug_assert!(get_mvex_info(code).can_use_eviction_hint());
 		debug_assert!(!get_mvex_info(code).ignores_eviction_hint());
@@ -356,14 +356,14 @@ impl OpCodeHandler_MVEX_VHW {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_VHWIb {
+pub struct OpCodeHandler_MVEX_VHWIb {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_VHWIb {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!get_mvex_info(code).ignores_op_mask_register());
 		debug_assert!(get_mvex_info(code).can_use_eviction_hint());
 		debug_assert!(!get_mvex_info(code).ignores_eviction_hint());
@@ -398,14 +398,14 @@ impl OpCodeHandler_MVEX_VHWIb {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_VKW {
+pub struct OpCodeHandler_MVEX_VKW {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_VKW {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!get_mvex_info(code).ignores_op_mask_register());
 		debug_assert!(get_mvex_info(code).can_use_eviction_hint());
 		debug_assert!(!get_mvex_info(code).ignores_eviction_hint());
@@ -441,14 +441,14 @@ impl OpCodeHandler_MVEX_VKW {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_KHW {
+pub struct OpCodeHandler_MVEX_KHW {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_KHW {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!get_mvex_info(code).ignores_op_mask_register());
 		debug_assert!(get_mvex_info(code).can_use_eviction_hint());
 		debug_assert!(!get_mvex_info(code).ignores_eviction_hint());
@@ -481,14 +481,14 @@ impl OpCodeHandler_MVEX_KHW {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_KHWIb {
+pub struct OpCodeHandler_MVEX_KHWIb {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_KHWIb {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!get_mvex_info(code).ignores_op_mask_register());
 		debug_assert!(get_mvex_info(code).can_use_eviction_hint());
 		debug_assert!(!get_mvex_info(code).ignores_eviction_hint());
@@ -523,14 +523,14 @@ impl OpCodeHandler_MVEX_KHWIb {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_VSIB {
+pub struct OpCodeHandler_MVEX_VSIB {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_VSIB {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!get_mvex_info(code).ignores_op_mask_register());
 		debug_assert!(get_mvex_info(code).can_use_eviction_hint());
 		debug_assert!(!get_mvex_info(code).ignores_eviction_hint());
@@ -560,14 +560,14 @@ impl OpCodeHandler_MVEX_VSIB {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_VSIB_V {
+pub struct OpCodeHandler_MVEX_VSIB_V {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_VSIB_V {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!get_mvex_info(code).ignores_op_mask_register());
 		debug_assert!(get_mvex_info(code).can_use_eviction_hint());
 		debug_assert!(!get_mvex_info(code).ignores_eviction_hint());
@@ -601,14 +601,14 @@ impl OpCodeHandler_MVEX_VSIB_V {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(in crate::decoder) struct OpCodeHandler_MVEX_V_VSIB {
+pub struct OpCodeHandler_MVEX_V_VSIB {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_MVEX_V_VSIB {
 	#[inline]
-	pub(in crate::decoder) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!get_mvex_info(code).ignores_op_mask_register());
 		debug_assert!(get_mvex_info(code).can_use_eviction_hint());
 		debug_assert!(!get_mvex_info(code).ignores_eviction_hint());

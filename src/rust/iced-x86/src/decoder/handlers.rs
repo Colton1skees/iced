@@ -38,16 +38,16 @@ macro_rules! write_op3_reg {
 	};
 }
 
-pub(super) mod d3now;
+pub mod d3now;
 #[cfg(not(feature = "no_evex"))]
-pub(super) mod evex;
-pub(super) mod fpu;
-pub(super) mod legacy;
+pub mod evex;
+pub mod fpu;
+pub mod legacy;
 #[cfg(feature = "mvex")]
-pub(super) mod mvex;
-pub(super) mod tables;
+pub mod mvex;
+pub mod tables;
 #[cfg(any(not(feature = "no_vex"), not(feature = "no_xop")))]
-pub(super) mod vex;
+pub mod vex;
 
 use crate::decoder::*;
 use crate::*;
@@ -60,19 +60,19 @@ use core::convert::TryInto;
 // The first arg (`self_ptr`) to decode() is always the handler itself, cast to a `*const OpCodeHandler`.
 // All handlers are `#[repr(C)]` structs so the OpCodeHandler fields are always at the same offsets.
 
-pub(super) type OpCodeHandlerDecodeFn = fn(*const OpCodeHandler, &mut Decoder<'_>, &mut Instruction);
+pub type OpCodeHandlerDecodeFn = fn(*const OpCodeHandler, &mut Decoder<'_>, &mut Instruction);
 
 #[allow(trivial_casts)]
 #[must_use]
 #[inline]
-pub(super) fn is_null_instance_handler(handler: &OpCodeHandler) -> bool {
+pub fn is_null_instance_handler(handler: &OpCodeHandler) -> bool {
 	handler as *const _ as *const u8 == &NULL_HANDLER as *const _ as *const u8
 }
 
 #[allow(trivial_casts)]
 #[must_use]
 #[inline]
-pub(super) fn get_null_handler() -> (OpCodeHandlerDecodeFn, &'static OpCodeHandler) {
+pub fn get_null_handler() -> (OpCodeHandlerDecodeFn, &'static OpCodeHandler) {
 	// SAFETY: it's #[repr(C)] and the first part is an `OpCodeHandler`
 	(OpCodeHandler_Invalid::decode, unsafe { &*(&NULL_HANDLER as *const _ as *const OpCodeHandler) })
 }
@@ -80,7 +80,7 @@ pub(super) fn get_null_handler() -> (OpCodeHandlerDecodeFn, &'static OpCodeHandl
 #[allow(trivial_casts)]
 #[must_use]
 #[inline]
-pub(super) fn get_invalid_handler() -> (OpCodeHandlerDecodeFn, &'static OpCodeHandler) {
+pub fn get_invalid_handler() -> (OpCodeHandlerDecodeFn, &'static OpCodeHandler) {
 	// SAFETY: it's #[repr(C)] and the first part is an `OpCodeHandler`
 	(OpCodeHandler_Invalid::decode, unsafe { &*(&INVALID_HANDLER as *const _ as *const OpCodeHandler) })
 }
@@ -88,32 +88,32 @@ pub(super) fn get_invalid_handler() -> (OpCodeHandlerDecodeFn, &'static OpCodeHa
 #[allow(trivial_casts)]
 #[must_use]
 #[inline]
-pub(super) fn get_invalid_no_modrm_handler() -> (OpCodeHandlerDecodeFn, &'static OpCodeHandler) {
+pub fn get_invalid_no_modrm_handler() -> (OpCodeHandlerDecodeFn, &'static OpCodeHandler) {
 	// SAFETY: it's #[repr(C)] and the first part is an `OpCodeHandler`
 	(OpCodeHandler_Invalid::decode, unsafe { &*(&INVALID_NO_MODRM_HANDLER as *const _ as *const OpCodeHandler) })
 }
 
 #[rustfmt::skip]
-pub(super) static NULL_HANDLER: OpCodeHandler_Invalid = OpCodeHandler_Invalid {
+pub static NULL_HANDLER: OpCodeHandler_Invalid = OpCodeHandler_Invalid {
 	has_modrm: true,
 };
 #[rustfmt::skip]
-pub(super) static INVALID_HANDLER: OpCodeHandler_Invalid = OpCodeHandler_Invalid {
+pub static INVALID_HANDLER: OpCodeHandler_Invalid = OpCodeHandler_Invalid {
 	has_modrm: true,
 };
 #[rustfmt::skip]
-pub(super) static INVALID_NO_MODRM_HANDLER: OpCodeHandler_Invalid = OpCodeHandler_Invalid {
+pub static INVALID_NO_MODRM_HANDLER: OpCodeHandler_Invalid = OpCodeHandler_Invalid {
 	has_modrm: false,
 };
 
 #[repr(C)]
-pub(crate) struct OpCodeHandler {
-	pub(crate) has_modrm: bool,
+pub struct OpCodeHandler {
+	pub has_modrm: bool,
 }
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_Invalid {
+pub struct OpCodeHandler_Invalid {
 	has_modrm: bool,
 }
 
@@ -125,19 +125,19 @@ impl OpCodeHandler_Invalid {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_Simple {
+pub struct OpCodeHandler_Simple {
 	has_modrm: bool,
 	code: Code,
 }
 
 impl OpCodeHandler_Simple {
 	#[inline]
-	pub(super) fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		(OpCodeHandler_Simple::decode, Self { has_modrm: false, code })
 	}
 
 	#[inline]
-	pub(super) fn new_modrm(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new_modrm(code: Code) -> (OpCodeHandlerDecodeFn, Self) {
 		(OpCodeHandler_Simple::decode, Self { has_modrm: true, code })
 	}
 
@@ -149,13 +149,13 @@ impl OpCodeHandler_Simple {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_Int3 {
+pub struct OpCodeHandler_Int3 {
 	has_modrm: bool,
 }
 
 impl OpCodeHandler_Int3 {
 	#[inline]
-	pub(super) fn new() -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new() -> (OpCodeHandlerDecodeFn, Self) {
 		(OpCodeHandler_Int3::decode, Self { has_modrm: false })
 	}
 
@@ -166,7 +166,7 @@ impl OpCodeHandler_Int3 {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_Group8x8 {
+pub struct OpCodeHandler_Group8x8 {
 	has_modrm: bool,
 	table_low: Box<[(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 8]>,
 	table_high: Box<[(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 8]>,
@@ -175,7 +175,7 @@ pub(super) struct OpCodeHandler_Group8x8 {
 impl OpCodeHandler_Group8x8 {
 	#[inline]
 	#[allow(clippy::unwrap_used)]
-	pub(super) fn new(
+	pub fn new(
 		table_low: Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>, table_high: Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
 	) -> (OpCodeHandlerDecodeFn, Self) {
 		let table_low = table_low.into_boxed_slice().try_into().ok().unwrap();
@@ -199,7 +199,7 @@ impl OpCodeHandler_Group8x8 {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_Group8x64 {
+pub struct OpCodeHandler_Group8x64 {
 	has_modrm: bool,
 	table_low: Box<[(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 8]>,
 	table_high: Box<[(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x40]>,
@@ -208,7 +208,7 @@ pub(super) struct OpCodeHandler_Group8x64 {
 impl OpCodeHandler_Group8x64 {
 	#[inline]
 	#[allow(clippy::unwrap_used)]
-	pub(super) fn new(
+	pub fn new(
 		table_low: Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>, table_high: Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
 	) -> (OpCodeHandlerDecodeFn, Self) {
 		let table_low = table_low.into_boxed_slice().try_into().ok().unwrap();
@@ -240,7 +240,7 @@ impl OpCodeHandler_Group8x64 {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_Group {
+pub struct OpCodeHandler_Group {
 	has_modrm: bool,
 	group_handlers: Box<[(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 8]>,
 }
@@ -248,7 +248,7 @@ pub(super) struct OpCodeHandler_Group {
 impl OpCodeHandler_Group {
 	#[inline]
 	#[allow(clippy::unwrap_used)]
-	pub(super) fn new(group_handlers: Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(group_handlers: Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>) -> (OpCodeHandlerDecodeFn, Self) {
 		let group_handlers = group_handlers.into_boxed_slice().try_into().ok().unwrap();
 		(OpCodeHandler_Group::decode, Self { has_modrm: true, group_handlers })
 	}
@@ -264,7 +264,7 @@ impl OpCodeHandler_Group {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_AnotherTable {
+pub struct OpCodeHandler_AnotherTable {
 	has_modrm: bool,
 	handlers: Box<[(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x100]>,
 }
@@ -272,7 +272,7 @@ pub(super) struct OpCodeHandler_AnotherTable {
 impl OpCodeHandler_AnotherTable {
 	#[allow(clippy::unwrap_used)]
 	#[inline]
-	pub(super) fn new(handlers: Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>) -> (OpCodeHandlerDecodeFn, Self) {
+	pub fn new(handlers: Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>) -> (OpCodeHandlerDecodeFn, Self) {
 		let handlers = handlers.into_boxed_slice().try_into().ok().unwrap();
 		(OpCodeHandler_AnotherTable::decode, Self { has_modrm: false, handlers })
 	}
@@ -301,7 +301,7 @@ impl OpCodeHandler_AnotherTable {
 #[cfg(any(not(feature = "no_vex"), not(feature = "no_xop"), not(feature = "no_evex"), feature = "mvex"))]
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_MandatoryPrefix2 {
+pub struct OpCodeHandler_MandatoryPrefix2 {
 	has_modrm: bool,
 	handlers: [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 4],
 }
@@ -309,7 +309,7 @@ pub(super) struct OpCodeHandler_MandatoryPrefix2 {
 #[cfg(any(not(feature = "no_vex"), not(feature = "no_xop"), not(feature = "no_evex"), feature = "mvex"))]
 impl OpCodeHandler_MandatoryPrefix2 {
 	#[inline]
-	pub(super) fn new(
+	pub fn new(
 		has_modrm: bool, handler: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), handler_66: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 		handler_f3: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), handler_f2: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 	) -> (OpCodeHandlerDecodeFn, Self) {
@@ -345,7 +345,7 @@ impl OpCodeHandler_MandatoryPrefix2 {
 #[cfg(any(not(feature = "no_vex"), not(feature = "no_xop"), not(feature = "no_evex"), feature = "mvex"))]
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_W {
+pub struct OpCodeHandler_W {
 	has_modrm: bool,
 	handlers: [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 2],
 }
@@ -353,7 +353,7 @@ pub(super) struct OpCodeHandler_W {
 #[cfg(any(not(feature = "no_vex"), not(feature = "no_xop"), not(feature = "no_evex"), feature = "mvex"))]
 impl OpCodeHandler_W {
 	#[inline]
-	pub(super) fn new(
+	pub fn new(
 		handler_w0: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), handler_w1: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 	) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!is_null_instance_handler(handler_w0.1));
@@ -376,7 +376,7 @@ impl OpCodeHandler_W {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_Bitness {
+pub struct OpCodeHandler_Bitness {
 	has_modrm: bool,
 	handler1632: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 	handler64: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
@@ -384,7 +384,7 @@ pub(super) struct OpCodeHandler_Bitness {
 
 impl OpCodeHandler_Bitness {
 	#[inline]
-	pub(super) fn new(
+	pub fn new(
 		handler1632: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), handler64: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 	) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!is_null_instance_handler(handler1632.1));
@@ -404,7 +404,7 @@ impl OpCodeHandler_Bitness {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_Bitness_DontReadModRM {
+pub struct OpCodeHandler_Bitness_DontReadModRM {
 	has_modrm: bool,
 	handler1632: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 	handler64: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
@@ -412,7 +412,7 @@ pub(super) struct OpCodeHandler_Bitness_DontReadModRM {
 
 impl OpCodeHandler_Bitness_DontReadModRM {
 	#[inline]
-	pub(super) fn new(
+	pub fn new(
 		handler1632: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), handler64: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 	) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!is_null_instance_handler(handler1632.1));
@@ -429,7 +429,7 @@ impl OpCodeHandler_Bitness_DontReadModRM {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_RM {
+pub struct OpCodeHandler_RM {
 	has_modrm: bool,
 	reg: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 	mem: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
@@ -437,7 +437,7 @@ pub(super) struct OpCodeHandler_RM {
 
 impl OpCodeHandler_RM {
 	#[inline]
-	pub(super) fn new(
+	pub fn new(
 		reg: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), mem: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 	) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!is_null_instance_handler(reg.1));
@@ -454,7 +454,7 @@ impl OpCodeHandler_RM {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_Options1632 {
+pub struct OpCodeHandler_Options1632 {
 	has_modrm: bool,
 	default_handler: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 	infos: [(OpCodeHandlerDecodeFn, &'static OpCodeHandler, u32); 2],
@@ -464,7 +464,7 @@ pub(super) struct OpCodeHandler_Options1632 {
 impl OpCodeHandler_Options1632 {
 	#[allow(trivial_casts)]
 	#[inline]
-	pub(super) fn new(
+	pub fn new(
 		default_handler: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), handler1: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), options1: u32,
 	) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!is_null_instance_handler(default_handler.1));
@@ -481,7 +481,7 @@ impl OpCodeHandler_Options1632 {
 	}
 
 	#[inline]
-	pub(super) fn new2(
+	pub fn new2(
 		default_handler: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), handler1: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), options1: u32,
 		handler2: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), options2: u32,
 	) -> (OpCodeHandlerDecodeFn, Self) {
@@ -521,7 +521,7 @@ impl OpCodeHandler_Options1632 {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_Options {
+pub struct OpCodeHandler_Options {
 	has_modrm: bool,
 	default_handler: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 	infos: [(OpCodeHandlerDecodeFn, &'static OpCodeHandler, u32); 2],
@@ -531,7 +531,7 @@ pub(super) struct OpCodeHandler_Options {
 impl OpCodeHandler_Options {
 	#[allow(trivial_casts)]
 	#[inline]
-	pub(super) fn new(
+	pub fn new(
 		default_handler: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), handler1: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), options1: u32,
 	) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!is_null_instance_handler(default_handler.1));
@@ -548,7 +548,7 @@ impl OpCodeHandler_Options {
 	}
 
 	#[inline]
-	pub(super) fn new2(
+	pub fn new2(
 		default_handler: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), handler1: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), options1: u32,
 		handler2: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), options2: u32,
 	) -> (OpCodeHandlerDecodeFn, Self) {
@@ -588,7 +588,7 @@ impl OpCodeHandler_Options {
 
 #[allow(non_camel_case_types)]
 #[repr(C)]
-pub(super) struct OpCodeHandler_Options_DontReadModRM {
+pub struct OpCodeHandler_Options_DontReadModRM {
 	has_modrm: bool,
 	default_handler: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
 	opt_handler: (OpCodeHandlerDecodeFn, &'static OpCodeHandler),
@@ -597,7 +597,7 @@ pub(super) struct OpCodeHandler_Options_DontReadModRM {
 
 impl OpCodeHandler_Options_DontReadModRM {
 	#[inline]
-	pub(super) fn new(
+	pub fn new(
 		default_handler: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), opt_handler: (OpCodeHandlerDecodeFn, &'static OpCodeHandler), flags: u32,
 	) -> (OpCodeHandlerDecodeFn, Self) {
 		debug_assert!(!is_null_instance_handler(default_handler.1));

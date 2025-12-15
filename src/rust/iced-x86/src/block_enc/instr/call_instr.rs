@@ -7,7 +7,7 @@ use crate::iced_error::IcedError;
 use core::cell::RefCell;
 use core::cmp;
 
-pub(super) struct CallInstr {
+pub struct CallInstr {
 	bitness: u8,
 	instruction: Instruction,
 	target_instr: TargetInstr,
@@ -17,7 +17,7 @@ pub(super) struct CallInstr {
 }
 
 impl CallInstr {
-	pub(super) fn new(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Self {
+	pub fn new(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Self {
 		let mut instr_copy = *instruction;
 		instr_copy.set_near_branch64(0);
 		let orig_instruction_size = block_encoder.get_instruction_size(&instr_copy, 0) as u8;

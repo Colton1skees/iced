@@ -30,7 +30,7 @@ fn read_decoder_mem_test_cases(bitness: u32) -> Vec<DecoderMemoryTestCase> {
 	DecoderMemoryTestParser::new(bitness, filename.as_path()).into_iter().collect()
 }
 
-pub(crate) fn get_test_cases(bitness: u32) -> &'static Vec<DecoderTestCase> {
+pub fn get_test_cases(bitness: u32) -> &'static Vec<DecoderTestCase> {
 	match bitness {
 		16 => &TEST_CASES_16,
 		32 => &TEST_CASES_32,
@@ -39,7 +39,7 @@ pub(crate) fn get_test_cases(bitness: u32) -> &'static Vec<DecoderTestCase> {
 	}
 }
 
-pub(crate) fn get_misc_test_cases(bitness: u32) -> &'static Vec<DecoderTestCase> {
+pub fn get_misc_test_cases(bitness: u32) -> &'static Vec<DecoderTestCase> {
 	match bitness {
 		16 => &MISC_TEST_CASES_16,
 		32 => &MISC_TEST_CASES_32,
@@ -48,7 +48,7 @@ pub(crate) fn get_misc_test_cases(bitness: u32) -> &'static Vec<DecoderTestCase>
 	}
 }
 
-pub(crate) fn get_mem_test_cases(bitness: u32) -> &'static Vec<DecoderMemoryTestCase> {
+pub fn get_mem_test_cases(bitness: u32) -> &'static Vec<DecoderMemoryTestCase> {
 	match bitness {
 		16 => &TEST_CASES_MEM_16,
 		32 => &TEST_CASES_MEM_32,

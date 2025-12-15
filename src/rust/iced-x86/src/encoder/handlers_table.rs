@@ -14,7 +14,7 @@ use core::mem;
 use lazy_static::lazy_static;
 
 lazy_static! {
-	pub(crate) static ref HANDLERS_TABLE: Box<[&'static OpCodeHandler; IcedConstants::CODE_ENUM_COUNT]> = {
+	pub static ref HANDLERS_TABLE: Box<[&'static OpCodeHandler; IcedConstants::CODE_ENUM_COUNT]> = {
 		let mut v = Vec::with_capacity(IcedConstants::CODE_ENUM_COUNT);
 		let invalid_handler = Box::into_raw(Box::new(InvalidHandler::new())) as *const OpCodeHandler;
 		for code in Code::values() {

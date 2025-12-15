@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2018-present iced project and contributors
 
-pub(super) mod enums;
+pub mod enums;
 mod fmt_data;
 mod fmt_tbl;
 mod mem_size_tbl;
@@ -101,7 +101,7 @@ impl<const SIZE: usize> FastStringRepr<SIZE> {
 
 #[repr(transparent)]
 #[derive(Copy, Clone)]
-struct FastString<const SIZE: usize> {
+pub struct FastString<const SIZE: usize> {
 	// offset 0: u8, length in bytes of utf8 string
 	len_data: &'static FastStringRepr<SIZE>,
 }
@@ -595,7 +595,7 @@ static MVEX_REG_MEM_CONSTS_64: [FastString12; IcedConstants::MVEX_REG_MEM_CONV_E
 	mk_const_fast_str!(FastString12, "{sint16}"),
 ];
 
-struct FmtTableData {
+pub struct FmtTableData {
 	mnemonics: Box<[FastStringMnemonic; IcedConstants::CODE_ENUM_COUNT]>,
 	flags: Box<[u8; IcedConstants::CODE_ENUM_COUNT]>, // FastFmtFlags
 }

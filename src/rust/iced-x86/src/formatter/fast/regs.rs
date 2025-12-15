@@ -10,7 +10,7 @@ use core::convert::TryInto;
 use lazy_static::lazy_static;
 
 lazy_static! {
-	pub(super) static ref REGS_TBL: Box<[FastStringRegister; IcedConstants::REGISTER_ENUM_COUNT]> = create();
+	pub static ref REGS_TBL: Box<[FastStringRegister; IcedConstants::REGISTER_ENUM_COUNT]> = create();
 }
 
 fn create() -> Box<[FastStringRegister; IcedConstants::REGISTER_ENUM_COUNT]> {

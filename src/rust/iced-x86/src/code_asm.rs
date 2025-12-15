@@ -182,25 +182,25 @@ impl Hash for CodeLabel {
 impl CodeLabel {
 	#[must_use]
 	#[inline]
-	pub(crate) fn new(id: u64) -> Self {
+	pub fn new(id: u64) -> Self {
 		Self { id, instruction_index: usize::MAX }
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn is_empty(&self) -> bool {
+	pub fn is_empty(&self) -> bool {
 		self.id == 0
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn has_instruction_index(&self) -> bool {
+	pub fn has_instruction_index(&self) -> bool {
 		self.instruction_index != usize::MAX
 	}
 
 	#[must_use]
 	#[inline]
-	pub(crate) fn id(&self) -> u64 {
+	pub fn id(&self) -> u64 {
 		self.id
 	}
 }

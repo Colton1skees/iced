@@ -18,14 +18,14 @@ use std::io::prelude::*;
 use std::io::{BufReader, Lines};
 use std::path::Path;
 
-pub(super) struct SymbolResolverTestParser<'a> {
+pub struct SymbolResolverTestParser<'a> {
 	filename: String,
 	lines: Lines<BufReader<File>>,
 	ignored: &'a mut HashSet<u32>,
 }
 
 impl<'a> SymbolResolverTestParser<'a> {
-	pub(super) fn new(filename: &Path, ignored: &'a mut HashSet<u32>) -> Self {
+	pub fn new(filename: &Path, ignored: &'a mut HashSet<u32>) -> Self {
 		let display_filename = filename.display().to_string();
 		let file = File::open(filename).unwrap_or_else(|_| panic!("Couldn't open file {}", display_filename));
 		let lines = BufReader::new(file).lines();
@@ -49,7 +49,7 @@ impl<'a> IntoIterator for SymbolResolverTestParser<'a> {
 	}
 }
 
-pub(super) struct IntoIter<'a> {
+pub struct IntoIter<'a> {
 	filename: String,
 	lines: Lines<BufReader<File>>,
 	ignored: &'a mut HashSet<u32>,

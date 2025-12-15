@@ -44,14 +44,14 @@ static DIVS: [u64; 20] = [
 	10000000000000000000,
 ];
 
-pub(super) struct NumberFormatter {
+pub struct NumberFormatter {
 	sb: String,
 }
 
 impl NumberFormatter {
 	const SMALL_POSITIVE_NUMBER: u64 = 9;
 
-	pub(super) fn new() -> Self {
+	pub fn new() -> Self {
 		const CAP: usize = 2 +// "0b"
 							64 +// 64 bin digits
 							(16 - 1); // # digit separators if group size == 4 and digit sep is one char

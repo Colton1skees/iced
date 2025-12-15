@@ -74,7 +74,7 @@ use alloc::vec::Vec;
 #[cfg(feature = "instr_info")]
 use std::collections::HashMap;
 
-pub(crate) fn to_vec_u8(hex_data: &str) -> Result<Vec<u8>, String> {
+pub fn to_vec_u8(hex_data: &str) -> Result<Vec<u8>, String> {
 	let mut bytes = Vec::with_capacity(hex_data.len() / 2);
 	let mut iter = hex_data.chars().filter(|c| !c.is_whitespace());
 	loop {
@@ -108,7 +108,7 @@ pub(crate) fn to_vec_u8(hex_data: &str) -> Result<Vec<u8>, String> {
 	Ok(bytes)
 }
 
-pub(crate) fn to_u64(value: &str) -> Result<u64, String> {
+pub fn to_u64(value: &str) -> Result<u64, String> {
 	let value = value.trim();
 	let result = if let Some(value) = value.strip_prefix("0x") { u64::from_str_radix(value, 16) } else { value.trim().parse() };
 	match result {
@@ -117,7 +117,7 @@ pub(crate) fn to_u64(value: &str) -> Result<u64, String> {
 	}
 }
 
-pub(crate) fn to_i64(value: &str) -> Result<i64, String> {
+pub fn to_i64(value: &str) -> Result<i64, String> {
 	let mut unsigned_value = value.trim();
 	let mult = if unsigned_value.starts_with('-') {
 		unsigned_value = &unsigned_value[1..];
@@ -132,7 +132,7 @@ pub(crate) fn to_i64(value: &str) -> Result<i64, String> {
 	}
 }
 
-pub(crate) fn to_u32(value: &str) -> Result<u32, String> {
+pub fn to_u32(value: &str) -> Result<u32, String> {
 	let value = value.trim();
 	if let Ok(v64) = to_u64(value) {
 		if v64 <= u32::MAX as u64 {
@@ -142,7 +142,7 @@ pub(crate) fn to_u32(value: &str) -> Result<u32, String> {
 	Err(format!("Invalid number: {}", value))
 }
 
-pub(crate) fn to_i32(value: &str) -> Result<i32, String> {
+pub fn to_i32(value: &str) -> Result<i32, String> {
 	let value = value.trim();
 	if let Ok(v64) = to_i64(value) {
 		if i32::MIN as i64 <= v64 && v64 <= i32::MAX as i64 {
@@ -152,7 +152,7 @@ pub(crate) fn to_i32(value: &str) -> Result<i32, String> {
 	Err(format!("Invalid number: {}", value))
 }
 
-pub(crate) fn to_u16(value: &str) -> Result<u16, String> {
+pub fn to_u16(value: &str) -> Result<u16, String> {
 	let value = value.trim();
 	if let Ok(v64) = to_u64(value) {
 		if v64 <= u16::MAX as u64 {
@@ -163,7 +163,7 @@ pub(crate) fn to_u16(value: &str) -> Result<u16, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_i16(value: &str) -> Result<i16, String> {
+pub fn to_i16(value: &str) -> Result<i16, String> {
 	let value = value.trim();
 	if let Ok(v64) = to_i64(value) {
 		if i16::MIN as i64 <= v64 && v64 <= i16::MAX as i64 {
@@ -173,7 +173,7 @@ pub(crate) fn to_i16(value: &str) -> Result<i16, String> {
 	Err(format!("Invalid number: {}", value))
 }
 
-pub(crate) fn to_u8(value: &str) -> Result<u8, String> {
+pub fn to_u8(value: &str) -> Result<u8, String> {
 	let value = value.trim();
 	if let Ok(v64) = to_u64(value) {
 		if v64 <= u8::MAX as u64 {
@@ -184,7 +184,7 @@ pub(crate) fn to_u8(value: &str) -> Result<u8, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_i8(value: &str) -> Result<i8, String> {
+pub fn to_i8(value: &str) -> Result<i8, String> {
 	let value = value.trim();
 	if let Ok(v64) = to_i64(value) {
 		if i8::MIN as i64 <= v64 && v64 <= i8::MAX as i64 {
@@ -194,7 +194,7 @@ pub(crate) fn to_i8(value: &str) -> Result<i8, String> {
 	Err(format!("Invalid number: {}", value))
 }
 
-pub(crate) fn to_code(value: &str) -> Result<Code, String> {
+pub fn to_code(value: &str) -> Result<Code, String> {
 	let value = value.trim();
 	match TO_CODE_HASH.get(value) {
 		Some(code) => Ok(*code),
@@ -202,7 +202,7 @@ pub(crate) fn to_code(value: &str) -> Result<Code, String> {
 	}
 }
 
-pub(crate) fn is_ignored_code(value: &str) -> bool {
+pub fn is_ignored_code(value: &str) -> bool {
 	let value = value.trim();
 	if cfg!(feature = "no_vex") && value.starts_with("VEX_") {
 		return true;
@@ -223,13 +223,13 @@ pub(crate) fn is_ignored_code(value: &str) -> bool {
 }
 
 #[cfg(any(feature = "decoder", feature = "encoder", feature = "instr_info", feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn code_names() -> Vec<&'static str> {
+pub fn code_names() -> Vec<&'static str> {
 	let mut v: Vec<_> = (*TO_CODE_HASH).iter().collect();
 	v.sort_unstable_by_key(|kv| *kv.1 as u32);
 	v.into_iter().map(|kv| *kv.0).collect()
 }
 
-pub(crate) fn to_mnemonic(value: &str) -> Result<Mnemonic, String> {
+pub fn to_mnemonic(value: &str) -> Result<Mnemonic, String> {
 	let value = value.trim();
 	match TO_MNEMONIC_HASH.get(value) {
 		Some(mnemonic) => Ok(*mnemonic),
@@ -237,7 +237,7 @@ pub(crate) fn to_mnemonic(value: &str) -> Result<Mnemonic, String> {
 	}
 }
 
-pub(crate) fn to_register(value: &str) -> Result<Register, String> {
+pub fn to_register(value: &str) -> Result<Register, String> {
 	let value = value.trim();
 	if value.is_empty() {
 		return Ok(Register::None);
@@ -249,11 +249,11 @@ pub(crate) fn to_register(value: &str) -> Result<Register, String> {
 }
 
 #[cfg(feature = "instr_info")]
-pub(crate) fn clone_register_hashmap() -> HashMap<String, Register> {
+pub fn clone_register_hashmap() -> HashMap<String, Register> {
 	TO_REGISTER_HASH.iter().map(|kv| ((*kv.0).to_string(), *kv.1)).collect()
 }
 
-pub(crate) fn to_memory_size(value: &str) -> Result<MemorySize, String> {
+pub fn to_memory_size(value: &str) -> Result<MemorySize, String> {
 	let value = value.trim();
 	match TO_MEMORY_SIZE_HASH.get(value) {
 		Some(memory_size) => Ok(*memory_size),
@@ -261,7 +261,7 @@ pub(crate) fn to_memory_size(value: &str) -> Result<MemorySize, String> {
 	}
 }
 
-pub(crate) fn to_decoder_error(value: &str) -> Result<DecoderError, String> {
+pub fn to_decoder_error(value: &str) -> Result<DecoderError, String> {
 	let value = value.trim();
 	match TO_DECODER_ERROR_HASH.get(value) {
 		Some(decoder_error) => Ok(*decoder_error),
@@ -270,7 +270,7 @@ pub(crate) fn to_decoder_error(value: &str) -> Result<DecoderError, String> {
 }
 
 #[cfg(any(feature = "decoder", feature = "instr_info", feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_decoder_options(value: &str) -> Result<u32, String> {
+pub fn to_decoder_options(value: &str) -> Result<u32, String> {
 	let value = value.trim();
 	match TO_DECODER_OPTIONS_HASH.get(value) {
 		Some(decoder_options) => Ok(*decoder_options),
@@ -279,7 +279,7 @@ pub(crate) fn to_decoder_options(value: &str) -> Result<u32, String> {
 }
 
 #[cfg(feature = "instr_info")]
-pub(crate) fn to_encoding_kind(value: &str) -> Result<EncodingKind, String> {
+pub fn to_encoding_kind(value: &str) -> Result<EncodingKind, String> {
 	let value = value.trim();
 	match TO_ENCODING_KIND_HASH.get(value) {
 		Some(encoding_kind) => Ok(*encoding_kind),
@@ -288,7 +288,7 @@ pub(crate) fn to_encoding_kind(value: &str) -> Result<EncodingKind, String> {
 }
 
 #[cfg(all(feature = "encoder", feature = "op_code_info"))]
-pub(crate) fn to_tuple_type(value: &str) -> Result<TupleType, String> {
+pub fn to_tuple_type(value: &str) -> Result<TupleType, String> {
 	let value = value.trim();
 	match TO_TUPLE_TYPE_HASH.get(value) {
 		Some(tuple_type) => Ok(*tuple_type),
@@ -297,7 +297,7 @@ pub(crate) fn to_tuple_type(value: &str) -> Result<TupleType, String> {
 }
 
 #[cfg(all(feature = "encoder", feature = "op_code_info", feature = "mvex"))]
-pub(crate) fn to_mvex_conv_fn(value: &str) -> Result<MvexConvFn, String> {
+pub fn to_mvex_conv_fn(value: &str) -> Result<MvexConvFn, String> {
 	let value = value.trim();
 	match TO_MVEX_CONV_FN_HASH.get(value) {
 		Some(mvex_conv_fn) => Ok(*mvex_conv_fn),
@@ -306,7 +306,7 @@ pub(crate) fn to_mvex_conv_fn(value: &str) -> Result<MvexConvFn, String> {
 }
 
 #[cfg(all(feature = "encoder", feature = "op_code_info", feature = "mvex"))]
-pub(crate) fn to_mvex_tuple_type_lut_kind(value: &str) -> Result<MvexTupleTypeLutKind, String> {
+pub fn to_mvex_tuple_type_lut_kind(value: &str) -> Result<MvexTupleTypeLutKind, String> {
 	let value = value.trim();
 	match TO_MVEX_TT_LUT_KIND_HASH.get(value) {
 		Some(tt_lut_kind) => Ok(*tt_lut_kind),
@@ -315,7 +315,7 @@ pub(crate) fn to_mvex_tuple_type_lut_kind(value: &str) -> Result<MvexTupleTypeLu
 }
 
 #[cfg(feature = "instr_info")]
-pub(crate) fn to_cpuid_features(value: &str) -> Result<CpuidFeature, String> {
+pub fn to_cpuid_features(value: &str) -> Result<CpuidFeature, String> {
 	let value = value.trim();
 	match TO_CPUID_FEATURE_HASH.get(value) {
 		Some(cpuid_features) => Ok(*cpuid_features),
@@ -324,7 +324,7 @@ pub(crate) fn to_cpuid_features(value: &str) -> Result<CpuidFeature, String> {
 }
 
 #[cfg(feature = "instr_info")]
-pub(crate) fn to_flow_control(value: &str) -> Result<FlowControl, String> {
+pub fn to_flow_control(value: &str) -> Result<FlowControl, String> {
 	let value = value.trim();
 	match TO_FLOW_CONTROL_HASH.get(value) {
 		Some(flow_control) => Ok(*flow_control),
@@ -333,7 +333,7 @@ pub(crate) fn to_flow_control(value: &str) -> Result<FlowControl, String> {
 }
 
 #[cfg(all(feature = "encoder", feature = "op_code_info"))]
-pub(crate) fn to_op_code_operand_kind(value: &str) -> Result<OpCodeOperandKind, String> {
+pub fn to_op_code_operand_kind(value: &str) -> Result<OpCodeOperandKind, String> {
 	let value = value.trim();
 	match TO_OP_CODE_OPERAND_KIND_HASH.get(value) {
 		Some(op_code_operand_kind) => Ok(*op_code_operand_kind),
@@ -342,7 +342,7 @@ pub(crate) fn to_op_code_operand_kind(value: &str) -> Result<OpCodeOperandKind, 
 }
 
 #[cfg(feature = "instr_info")]
-pub(crate) fn to_condition_code(value: &str) -> Result<ConditionCode, String> {
+pub fn to_condition_code(value: &str) -> Result<ConditionCode, String> {
 	let value = value.trim();
 	match TO_CONDITION_CODE_HASH.get(value) {
 		Some(condition_code) => Ok(*condition_code),
@@ -351,7 +351,7 @@ pub(crate) fn to_condition_code(value: &str) -> Result<ConditionCode, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm", feature = "fast_fmt"))]
-pub(crate) fn to_options_props(value: &str) -> Result<OptionsProps, String> {
+pub fn to_options_props(value: &str) -> Result<OptionsProps, String> {
 	let value = value.trim();
 	match TO_OPTIONS_PROPS_HASH.get(value) {
 		Some(options_props) => Ok(*options_props),
@@ -360,7 +360,7 @@ pub(crate) fn to_options_props(value: &str) -> Result<OptionsProps, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm", feature = "fast_fmt"))]
-pub(crate) fn to_memory_size_options(value: &str) -> Result<MemorySizeOptions, String> {
+pub fn to_memory_size_options(value: &str) -> Result<MemorySizeOptions, String> {
 	let value = value.trim();
 	match TO_MEMORY_SIZE_OPTIONS_HASH.get(value) {
 		Some(memory_size_options) => Ok(*memory_size_options),
@@ -369,7 +369,7 @@ pub(crate) fn to_memory_size_options(value: &str) -> Result<MemorySizeOptions, S
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_number_base(value: &str) -> Result<NumberBase, String> {
+pub fn to_number_base(value: &str) -> Result<NumberBase, String> {
 	let value = value.trim();
 	match TO_NUMBER_BASE_HASH.get(value) {
 		Some(number_base) => Ok(*number_base),
@@ -378,12 +378,12 @@ pub(crate) fn to_number_base(value: &str) -> Result<NumberBase, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn number_base_len() -> usize {
+pub fn number_base_len() -> usize {
 	TO_NUMBER_BASE_HASH.len()
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm", feature = "fast_fmt"))]
-pub(crate) fn to_boolean(value: &str) -> Result<bool, String> {
+pub fn to_boolean(value: &str) -> Result<bool, String> {
 	let value = value.trim();
 	match value {
 		"false" => Ok(false),
@@ -393,7 +393,7 @@ pub(crate) fn to_boolean(value: &str) -> Result<bool, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_cc_b(value: &str) -> Result<CC_b, String> {
+pub fn to_cc_b(value: &str) -> Result<CC_b, String> {
 	let value = value.trim();
 	match TO_CC_B_HASH.get(value) {
 		Some(cc_b) => Ok(*cc_b),
@@ -402,7 +402,7 @@ pub(crate) fn to_cc_b(value: &str) -> Result<CC_b, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_cc_ae(value: &str) -> Result<CC_ae, String> {
+pub fn to_cc_ae(value: &str) -> Result<CC_ae, String> {
 	let value = value.trim();
 	match TO_CC_AE_HASH.get(value) {
 		Some(cc_ae) => Ok(*cc_ae),
@@ -411,7 +411,7 @@ pub(crate) fn to_cc_ae(value: &str) -> Result<CC_ae, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_cc_e(value: &str) -> Result<CC_e, String> {
+pub fn to_cc_e(value: &str) -> Result<CC_e, String> {
 	let value = value.trim();
 	match TO_CC_E_HASH.get(value) {
 		Some(cc_e) => Ok(*cc_e),
@@ -420,7 +420,7 @@ pub(crate) fn to_cc_e(value: &str) -> Result<CC_e, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_cc_ne(value: &str) -> Result<CC_ne, String> {
+pub fn to_cc_ne(value: &str) -> Result<CC_ne, String> {
 	let value = value.trim();
 	match TO_CC_NE_HASH.get(value) {
 		Some(cc_ne) => Ok(*cc_ne),
@@ -429,7 +429,7 @@ pub(crate) fn to_cc_ne(value: &str) -> Result<CC_ne, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_cc_be(value: &str) -> Result<CC_be, String> {
+pub fn to_cc_be(value: &str) -> Result<CC_be, String> {
 	let value = value.trim();
 	match TO_CC_BE_HASH.get(value) {
 		Some(cc_be) => Ok(*cc_be),
@@ -438,7 +438,7 @@ pub(crate) fn to_cc_be(value: &str) -> Result<CC_be, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_cc_a(value: &str) -> Result<CC_a, String> {
+pub fn to_cc_a(value: &str) -> Result<CC_a, String> {
 	let value = value.trim();
 	match TO_CC_A_HASH.get(value) {
 		Some(cc_a) => Ok(*cc_a),
@@ -447,7 +447,7 @@ pub(crate) fn to_cc_a(value: &str) -> Result<CC_a, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_cc_p(value: &str) -> Result<CC_p, String> {
+pub fn to_cc_p(value: &str) -> Result<CC_p, String> {
 	let value = value.trim();
 	match TO_CC_P_HASH.get(value) {
 		Some(cc_p) => Ok(*cc_p),
@@ -456,7 +456,7 @@ pub(crate) fn to_cc_p(value: &str) -> Result<CC_p, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_cc_np(value: &str) -> Result<CC_np, String> {
+pub fn to_cc_np(value: &str) -> Result<CC_np, String> {
 	let value = value.trim();
 	match TO_CC_NP_HASH.get(value) {
 		Some(cc_np) => Ok(*cc_np),
@@ -465,7 +465,7 @@ pub(crate) fn to_cc_np(value: &str) -> Result<CC_np, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_cc_l(value: &str) -> Result<CC_l, String> {
+pub fn to_cc_l(value: &str) -> Result<CC_l, String> {
 	let value = value.trim();
 	match TO_CC_L_HASH.get(value) {
 		Some(cc_l) => Ok(*cc_l),
@@ -474,7 +474,7 @@ pub(crate) fn to_cc_l(value: &str) -> Result<CC_l, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_cc_ge(value: &str) -> Result<CC_ge, String> {
+pub fn to_cc_ge(value: &str) -> Result<CC_ge, String> {
 	let value = value.trim();
 	match TO_CC_GE_HASH.get(value) {
 		Some(cc_ge) => Ok(*cc_ge),
@@ -483,7 +483,7 @@ pub(crate) fn to_cc_ge(value: &str) -> Result<CC_ge, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_cc_le(value: &str) -> Result<CC_le, String> {
+pub fn to_cc_le(value: &str) -> Result<CC_le, String> {
 	let value = value.trim();
 	match TO_CC_LE_HASH.get(value) {
 		Some(cc_le) => Ok(*cc_le),
@@ -492,7 +492,7 @@ pub(crate) fn to_cc_le(value: &str) -> Result<CC_le, String> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn to_cc_g(value: &str) -> Result<CC_g, String> {
+pub fn to_cc_g(value: &str) -> Result<CC_g, String> {
 	let value = value.trim();
 	match TO_CC_G_HASH.get(value) {
 		Some(cc_g) => Ok(*cc_g),

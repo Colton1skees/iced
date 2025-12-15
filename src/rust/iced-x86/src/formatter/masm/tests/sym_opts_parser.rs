@@ -13,13 +13,13 @@ use std::io::prelude::*;
 use std::io::{BufReader, Lines};
 use std::path::Path;
 
-pub(super) struct SymbolOptionsTestParser {
+pub struct SymbolOptionsTestParser {
 	filename: String,
 	lines: Lines<BufReader<File>>,
 }
 
 impl SymbolOptionsTestParser {
-	pub(super) fn new(filename: &Path) -> Self {
+	pub fn new(filename: &Path) -> Self {
 		let display_filename = filename.display().to_string();
 		let file = File::open(filename).unwrap_or_else(|_| panic!("Couldn't open file {}", display_filename));
 		let lines = BufReader::new(file).lines();
@@ -48,7 +48,7 @@ impl IntoIterator for SymbolOptionsTestParser {
 	}
 }
 
-pub(super) struct IntoIter {
+pub struct IntoIter {
 	filename: String,
 	lines: Lines<BufReader<File>>,
 	line_number: u32,

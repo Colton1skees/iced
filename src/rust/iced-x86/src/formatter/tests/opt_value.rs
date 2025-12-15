@@ -65,7 +65,7 @@ impl OptionValue {
 		}
 	}
 
-	pub(super) fn to_u64(&self) -> u64 {
+	pub fn to_u64(&self) -> u64 {
 		if let &OptionValue::UInt64(value) = self {
 			value
 		} else {
@@ -206,7 +206,7 @@ impl OptionValue {
 		}
 	}
 
-	pub(super) fn get_decoder_options(props: &[(OptionsProps, OptionValue)]) -> u32 {
+	pub fn get_decoder_options(props: &[(OptionsProps, OptionValue)]) -> u32 {
 		let mut decoder_options = DecoderOptions::NONE;
 		for (_, prop) in props {
 			if let &OptionValue::DecoderOptions(value) = prop {
@@ -217,7 +217,7 @@ impl OptionValue {
 	}
 
 	#[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-	pub(super) fn initialize_options(&self, options: &mut FormatterOptions, property: OptionsProps) {
+	pub fn initialize_options(&self, options: &mut FormatterOptions, property: OptionsProps) {
 		match property {
 			OptionsProps::AddLeadingZeroToHexNumbers => options.set_add_leading_zero_to_hex_numbers(self.to_bool()),
 			OptionsProps::AlwaysShowScale => options.set_always_show_scale(self.to_bool()),
@@ -286,7 +286,7 @@ impl OptionValue {
 	}
 
 	#[cfg(feature = "fast_fmt")]
-	pub(super) fn initialize_options_fast(&self, options: &mut FastFormatterOptions, property: OptionsProps) {
+	pub fn initialize_options_fast(&self, options: &mut FastFormatterOptions, property: OptionsProps) {
 		match property {
 			OptionsProps::AddLeadingZeroToHexNumbers
 			| OptionsProps::AlwaysShowScale
@@ -362,7 +362,7 @@ impl OptionValue {
 		}
 	}
 
-	pub(super) fn initialize_decoder(&self, decoder: &mut Decoder<'_>, property: OptionsProps) {
+	pub fn initialize_decoder(&self, decoder: &mut Decoder<'_>, property: OptionsProps) {
 		if property == OptionsProps::IP {
 			decoder.set_ip(self.to_u64());
 		}

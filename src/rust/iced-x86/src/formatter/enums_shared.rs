@@ -94,7 +94,7 @@ impl Default for FormatterTextKind {
 }
 #[allow(non_camel_case_types)]
 #[allow(dead_code)]
-pub(crate) type FormatterTextKindUnderlyingType = u8;
+pub type FormatterTextKindUnderlyingType = u8;
 #[rustfmt::skip]
 impl FormatterTextKind {
 	/// Iterates over all `FormatterTextKind` enum values
@@ -205,7 +205,7 @@ const _: () = {
 #[derive(Copy, Clone, Eq, PartialEq)]
 #[allow(non_camel_case_types)]
 #[allow(dead_code)]
-pub(crate) enum PseudoOpsKind {
+pub enum PseudoOpsKind {
 	cmpps,
 	vcmpps,
 	cmppd,
@@ -323,7 +323,7 @@ impl Default for MemorySizeOptions {
 }
 #[allow(non_camel_case_types)]
 #[allow(dead_code)]
-pub(crate) type MemorySizeOptionsUnderlyingType = u8;
+pub type MemorySizeOptionsUnderlyingType = u8;
 #[rustfmt::skip]
 impl MemorySizeOptions {
 	/// Iterates over all `MemorySizeOptions` enum values

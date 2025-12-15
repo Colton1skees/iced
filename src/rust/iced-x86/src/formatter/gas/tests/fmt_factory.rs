@@ -15,7 +15,7 @@ fn create_fmt2(symbol_resolver: Option<Box<dyn SymbolResolver>>, options_provide
 	fmt
 }
 
-pub(super) fn create_nosuffix() -> Box<GasFormatter> {
+pub fn create_nosuffix() -> Box<GasFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_gas_show_mnemonic_size_suffix(false);
 	fmt.options_mut().set_gas_naked_registers(false);
@@ -27,7 +27,7 @@ pub(super) fn create_nosuffix() -> Box<GasFormatter> {
 	fmt
 }
 
-pub(super) fn create_forcesuffix() -> Box<GasFormatter> {
+pub fn create_forcesuffix() -> Box<GasFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_gas_show_mnemonic_size_suffix(true);
 	fmt.options_mut().set_gas_naked_registers(true);
@@ -39,7 +39,7 @@ pub(super) fn create_forcesuffix() -> Box<GasFormatter> {
 	fmt
 }
 
-pub(super) fn create() -> Box<GasFormatter> {
+pub fn create() -> Box<GasFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_gas_show_mnemonic_size_suffix(false);
 	fmt.options_mut().set_gas_naked_registers(false);
@@ -48,7 +48,7 @@ pub(super) fn create() -> Box<GasFormatter> {
 	fmt
 }
 
-pub(super) fn create_options() -> Box<GasFormatter> {
+pub fn create_options() -> Box<GasFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_gas_show_mnemonic_size_suffix(false);
 	fmt.options_mut().set_gas_naked_registers(false);
@@ -57,13 +57,13 @@ pub(super) fn create_options() -> Box<GasFormatter> {
 	fmt
 }
 
-pub(super) fn create_registers(naked_registers: bool) -> Box<GasFormatter> {
+pub fn create_registers(naked_registers: bool) -> Box<GasFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_gas_naked_registers(naked_registers);
 	fmt
 }
 
-pub(super) fn create_numbers() -> Box<GasFormatter> {
+pub fn create_numbers() -> Box<GasFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_uppercase_hex(true);
 	fmt.options_mut().set_hex_prefix("");
@@ -77,7 +77,7 @@ pub(super) fn create_numbers() -> Box<GasFormatter> {
 	fmt
 }
 
-pub(super) fn create_resolver(symbol_resolver: Box<dyn SymbolResolver>) -> Box<GasFormatter> {
+pub fn create_resolver(symbol_resolver: Box<dyn SymbolResolver>) -> Box<GasFormatter> {
 	let mut fmt = create_fmt2(Some(symbol_resolver), None);
 	fmt.options_mut().set_gas_show_mnemonic_size_suffix(false);
 	fmt.options_mut().set_gas_naked_registers(false);

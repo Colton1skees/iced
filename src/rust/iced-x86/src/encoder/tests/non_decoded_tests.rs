@@ -5,7 +5,7 @@ use crate::encoder::*;
 use alloc::vec::Vec;
 use lazy_static::lazy_static;
 
-pub(crate) fn get_tests() -> Vec<(u32, &'static str, Instruction)> {
+pub fn get_tests() -> Vec<(u32, &'static str, Instruction)> {
 	let mut v = Vec::with_capacity(INFOS16.len() + INFOS32.len() + INFOS64.len());
 	for &(hex_bytes, instr) in &*INFOS16 {
 		v.push((16, hex_bytes, instr));
@@ -20,7 +20,7 @@ pub(crate) fn get_tests() -> Vec<(u32, &'static str, Instruction)> {
 }
 
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm"))]
-pub(crate) fn get_infos(bitness: u32) -> &'static Vec<(&'static str, Instruction)> {
+pub fn get_infos(bitness: u32) -> &'static Vec<(&'static str, Instruction)> {
 	match bitness {
 		16 => &INFOS16,
 		32 => &INFOS32,

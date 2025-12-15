@@ -13,7 +13,7 @@ enum InstrKind {
 	Uninitialized,
 }
 
-pub(super) struct XbeginInstr {
+pub struct XbeginInstr {
 	instruction: Instruction,
 	target_instr: TargetInstr,
 	instr_kind: InstrKind,
@@ -22,7 +22,7 @@ pub(super) struct XbeginInstr {
 }
 
 impl XbeginInstr {
-	pub(super) fn new(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Self {
+	pub fn new(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Self {
 		let mut instr_kind = InstrKind::Uninitialized;
 		let mut instr_copy: Instruction;
 		let short_instruction_size;

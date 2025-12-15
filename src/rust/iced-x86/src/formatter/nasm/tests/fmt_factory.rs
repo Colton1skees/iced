@@ -22,7 +22,7 @@ fn create_fmt2(symbol_resolver: Option<Box<dyn SymbolResolver>>, options_provide
 	fmt
 }
 
-pub(super) fn create_memdefault() -> Box<NasmFormatter> {
+pub fn create_memdefault() -> Box<NasmFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Default);
 	fmt.options_mut().set_nasm_show_sign_extended_immediate_size(true);
@@ -33,7 +33,7 @@ pub(super) fn create_memdefault() -> Box<NasmFormatter> {
 	fmt
 }
 
-pub(super) fn create_memalways() -> Box<NasmFormatter> {
+pub fn create_memalways() -> Box<NasmFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Always);
 	fmt.options_mut().set_nasm_show_sign_extended_immediate_size(true);
@@ -44,7 +44,7 @@ pub(super) fn create_memalways() -> Box<NasmFormatter> {
 	fmt
 }
 
-pub(super) fn create_memminimum() -> Box<NasmFormatter> {
+pub fn create_memminimum() -> Box<NasmFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Minimal);
 	fmt.options_mut().set_nasm_show_sign_extended_immediate_size(true);
@@ -55,7 +55,7 @@ pub(super) fn create_memminimum() -> Box<NasmFormatter> {
 	fmt
 }
 
-pub(super) fn create() -> Box<NasmFormatter> {
+pub fn create() -> Box<NasmFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Default);
 	fmt.options_mut().set_nasm_show_sign_extended_immediate_size(true);
@@ -64,7 +64,7 @@ pub(super) fn create() -> Box<NasmFormatter> {
 	fmt
 }
 
-pub(super) fn create_options() -> Box<NasmFormatter> {
+pub fn create_options() -> Box<NasmFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Default);
 	fmt.options_mut().set_nasm_show_sign_extended_immediate_size(false);
@@ -73,11 +73,11 @@ pub(super) fn create_options() -> Box<NasmFormatter> {
 	fmt
 }
 
-pub(super) fn create_registers() -> Box<NasmFormatter> {
+pub fn create_registers() -> Box<NasmFormatter> {
 	create_fmt()
 }
 
-pub(super) fn create_numbers() -> Box<NasmFormatter> {
+pub fn create_numbers() -> Box<NasmFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_uppercase_hex(true);
 	fmt.options_mut().set_hex_prefix("");
@@ -91,7 +91,7 @@ pub(super) fn create_numbers() -> Box<NasmFormatter> {
 	fmt
 }
 
-pub(super) fn create_resolver(symbol_resolver: Box<dyn SymbolResolver>) -> Box<NasmFormatter> {
+pub fn create_resolver(symbol_resolver: Box<dyn SymbolResolver>) -> Box<NasmFormatter> {
 	let mut fmt = create_fmt2(Some(symbol_resolver), None);
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Default);
 	fmt.options_mut().set_nasm_show_sign_extended_immediate_size(false);

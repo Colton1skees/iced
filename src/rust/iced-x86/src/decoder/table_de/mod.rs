@@ -281,7 +281,7 @@ impl<'a> TableDeserializer<'a> {
 }
 
 #[must_use]
-pub(super) fn read_legacy() -> Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)> {
+pub fn read_legacy() -> Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)> {
 	let handler_reader = self::legacy_reader::read_handlers;
 	let mut deserializer = TableDeserializer::new(data_legacy::TBL_DATA, data_legacy::MAX_ID_NAMES, handler_reader);
 	deserializer.deserialize();
@@ -290,7 +290,7 @@ pub(super) fn read_legacy() -> Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandle
 
 #[cfg(not(feature = "no_evex"))]
 #[must_use]
-pub(super) fn read_evex() -> (
+pub fn read_evex() -> (
 	Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
 	Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
 	Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
@@ -312,7 +312,7 @@ pub(super) fn read_evex() -> (
 #[cfg(not(feature = "no_vex"))]
 #[must_use]
 #[allow(clippy::let_unit_value)]
-pub(super) fn read_vex() -> (
+pub fn read_vex() -> (
 	Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
 	Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
 	Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
@@ -332,7 +332,7 @@ pub(super) fn read_vex() -> (
 
 #[cfg(not(feature = "no_xop"))]
 #[must_use]
-pub(super) fn read_xop() -> (
+pub fn read_xop() -> (
 	Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
 	Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
 	Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
@@ -349,7 +349,7 @@ pub(super) fn read_xop() -> (
 
 #[cfg(feature = "mvex")]
 #[must_use]
-pub(super) fn read_mvex() -> (
+pub fn read_mvex() -> (
 	Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
 	Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,
 	Vec<(OpCodeHandlerDecodeFn, &'static OpCodeHandler)>,

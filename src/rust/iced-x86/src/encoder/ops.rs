@@ -6,7 +6,7 @@ use crate::encoder::Encoder;
 use crate::*;
 use core::mem;
 
-pub(crate) trait Op {
+pub trait Op {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32);
 
 	/// If this is an immediate operand, it returns the `OpKind` value, else it returns `None`
@@ -25,7 +25,7 @@ pub(crate) trait Op {
 	}
 }
 
-pub(super) struct InvalidOpHandler;
+pub struct InvalidOpHandler;
 impl Op for InvalidOpHandler {
 	fn encode(&self, _encoder: &mut Encoder, _instruction: &Instruction, _operand: u32) {
 		unreachable!()
@@ -33,8 +33,8 @@ impl Op for InvalidOpHandler {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpModRM_rm_mem_only {
-	pub(super) must_use_sib: bool,
+pub struct OpModRM_rm_mem_only {
+	pub must_use_sib: bool,
 }
 impl Op for OpModRM_rm_mem_only {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -46,9 +46,9 @@ impl Op for OpModRM_rm_mem_only {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpModRM_rm {
-	pub(super) reg_lo: Register,
-	pub(super) reg_hi: Register,
+pub struct OpModRM_rm {
+	pub reg_lo: Register,
+	pub reg_hi: Register,
 }
 impl Op for OpModRM_rm {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -57,9 +57,9 @@ impl Op for OpModRM_rm {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpRegEmbed8 {
-	pub(super) reg_lo: Register,
-	pub(super) reg_hi: Register,
+pub struct OpRegEmbed8 {
+	pub reg_lo: Register,
+	pub reg_hi: Register,
 }
 impl Op for OpRegEmbed8 {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -68,9 +68,9 @@ impl Op for OpRegEmbed8 {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpModRM_rm_reg_only {
-	pub(super) reg_lo: Register,
-	pub(super) reg_hi: Register,
+pub struct OpModRM_rm_reg_only {
+	pub reg_lo: Register,
+	pub reg_hi: Register,
 }
 impl Op for OpModRM_rm_reg_only {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -79,9 +79,9 @@ impl Op for OpModRM_rm_reg_only {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpModRM_reg {
-	pub(super) reg_lo: Register,
-	pub(super) reg_hi: Register,
+pub struct OpModRM_reg {
+	pub reg_lo: Register,
+	pub reg_hi: Register,
 }
 impl Op for OpModRM_reg {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -90,9 +90,9 @@ impl Op for OpModRM_reg {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpModRM_reg_mem {
-	pub(super) reg_lo: Register,
-	pub(super) reg_hi: Register,
+pub struct OpModRM_reg_mem {
+	pub reg_lo: Register,
+	pub reg_hi: Register,
 }
 impl Op for OpModRM_reg_mem {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -102,9 +102,9 @@ impl Op for OpModRM_reg_mem {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpModRM_regF0 {
-	pub(super) reg_lo: Register,
-	pub(super) reg_hi: Register,
+pub struct OpModRM_regF0 {
+	pub reg_lo: Register,
+	pub reg_hi: Register,
 }
 impl Op for OpModRM_regF0 {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -125,8 +125,8 @@ impl Op for OpModRM_regF0 {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpReg {
-	pub(super) register: Register,
+pub struct OpReg {
+	pub register: Register,
 }
 impl Op for OpReg {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -136,7 +136,7 @@ impl Op for OpReg {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpRegSTi;
+pub struct OpRegSTi;
 impl Op for OpRegSTi {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
 		if !encoder.verify_op_kind(operand, OpKind::Register, instruction.op_kind(operand)) {
@@ -152,7 +152,7 @@ impl Op for OpRegSTi {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OprDI;
+pub struct OprDI;
 impl OprDI {
 	pub const fn get_reg_size(op_kind: OpKind) -> u32 {
 		match op_kind {
@@ -178,8 +178,8 @@ impl Op for OprDI {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpIb {
-	pub(super) op_kind: OpKind,
+pub struct OpIb {
+	pub op_kind: OpKind,
 }
 impl Op for OpIb {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -215,7 +215,7 @@ impl Op for OpIb {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpIw;
+pub struct OpIw;
 impl Op for OpIw {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
 		if !encoder.verify_op_kind(operand, OpKind::Immediate16, instruction.op_kind(operand)) {
@@ -231,8 +231,8 @@ impl Op for OpIw {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpId {
-	pub(super) op_kind: OpKind,
+pub struct OpId {
+	pub op_kind: OpKind,
 }
 impl Op for OpId {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -250,7 +250,7 @@ impl Op for OpId {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpIq;
+pub struct OpIq;
 impl Op for OpIq {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
 		if !encoder.verify_op_kind(operand, OpKind::Immediate64, instruction.op_kind(operand)) {
@@ -269,7 +269,7 @@ impl Op for OpIq {
 
 #[allow(non_camel_case_types)]
 #[allow(dead_code)]
-pub(super) struct OpI4;
+pub struct OpI4;
 impl Op for OpI4 {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
 		let op_imm_kind = instruction.op_kind(operand);
@@ -292,7 +292,7 @@ impl Op for OpI4 {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpX;
+pub struct OpX;
 impl OpX {
 	pub const fn get_xreg_size(op_kind: OpKind) -> u32 {
 		match op_kind {
@@ -341,7 +341,7 @@ impl Op for OpX {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpY;
+pub struct OpY;
 impl Op for OpY {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
 		let regy_size = OpX::get_yreg_size(instruction.op_kind(operand));
@@ -369,7 +369,7 @@ impl Op for OpY {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpMRBX;
+pub struct OpMRBX;
 impl Op for OpMRBX {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
 		if !encoder.verify_op_kind(operand, OpKind::Memory, instruction.op_kind(operand)) {
@@ -398,9 +398,9 @@ impl Op for OpMRBX {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpJ {
-	pub(super) op_kind: OpKind,
-	pub(super) imm_size: u32,
+pub struct OpJ {
+	pub op_kind: OpKind,
+	pub imm_size: u32,
 }
 impl Op for OpJ {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -413,8 +413,8 @@ impl Op for OpJ {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpJx {
-	pub(super) imm_size: u32,
+pub struct OpJx {
+	pub imm_size: u32,
 }
 impl Op for OpJx {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -430,8 +430,8 @@ impl Op for OpJx {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpJdisp {
-	pub(super) displ_size: u32,
+pub struct OpJdisp {
+	pub displ_size: u32,
 }
 impl Op for OpJdisp {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -444,8 +444,8 @@ impl Op for OpJdisp {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpA {
-	pub(super) size: u32,
+pub struct OpA {
+	pub size: u32,
 }
 impl Op for OpA {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -458,7 +458,7 @@ impl Op for OpA {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpO;
+pub struct OpO;
 impl Op for OpO {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
 		encoder.add_abs_mem(instruction, operand);
@@ -466,8 +466,8 @@ impl Op for OpO {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct OpImm {
-	pub(super) value: u8,
+pub struct OpImm {
+	pub value: u8,
 }
 impl Op for OpImm {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -486,9 +486,9 @@ impl Op for OpImm {
 
 #[allow(non_camel_case_types)]
 #[allow(dead_code)]
-pub(super) struct OpHx {
-	pub(super) reg_lo: Register,
-	pub(super) reg_hi: Register,
+pub struct OpHx {
+	pub reg_lo: Register,
+	pub reg_hi: Register,
 }
 impl Op for OpHx {
 	fn encode(&self, encoder: &mut Encoder, instruction: &Instruction, operand: u32) {
@@ -505,9 +505,9 @@ impl Op for OpHx {
 
 #[cfg(any(not(feature = "no_vex"), not(feature = "no_evex"), feature = "mvex"))]
 #[allow(non_camel_case_types)]
-pub(super) struct OpVsib {
-	pub(super) vsib_index_reg_lo: Register,
-	pub(super) vsib_index_reg_hi: Register,
+pub struct OpVsib {
+	pub vsib_index_reg_lo: Register,
+	pub vsib_index_reg_hi: Register,
 }
 #[cfg(any(not(feature = "no_vex"), not(feature = "no_evex"), feature = "mvex"))]
 impl Op for OpVsib {
@@ -528,9 +528,9 @@ impl Op for OpVsib {
 
 #[cfg(any(not(feature = "no_vex"), not(feature = "no_xop")))]
 #[allow(non_camel_case_types)]
-pub(super) struct OpIsX {
-	pub(super) reg_lo: Register,
-	pub(super) reg_hi: Register,
+pub struct OpIsX {
+	pub reg_lo: Register,
+	pub reg_hi: Register,
 }
 #[cfg(any(not(feature = "no_vex"), not(feature = "no_xop")))]
 impl Op for OpIsX {

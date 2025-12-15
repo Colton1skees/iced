@@ -44423,7 +44423,7 @@ impl Default for Code {
 }
 #[allow(non_camel_case_types)]
 #[allow(dead_code)]
-pub(crate) type CodeUnderlyingType = u16;
+pub type CodeUnderlyingType = u16;
 #[rustfmt::skip]
 impl Code {
 	/// Iterates over all `Code` enum values
@@ -45084,7 +45084,7 @@ impl Code {
 	#[must_use]
 	#[allow(clippy::match_like_matches_macro)]
 	#[allow(unexpected_cfgs)]
-	pub(crate) const fn ignores_segment(self) -> bool {
+	pub const fn ignores_segment(self) -> bool {
 		#[cfg_attr(feature = "cargo-fmt", rustfmt::skip)]
 		match self {
 			// GENERATOR-BEGIN: IgnoresSegmentTable
@@ -45110,7 +45110,7 @@ impl Code {
 	#[inline]
 	#[allow(clippy::match_like_matches_macro)]
 	#[allow(unexpected_cfgs)]
-	pub(crate) const fn ignores_index(self) -> bool {
+	pub const fn ignores_index(self) -> bool {
 		#[cfg_attr(feature = "cargo-fmt", rustfmt::skip)]
 		match self {
 			// GENERATOR-BEGIN: IgnoresIndexTable
@@ -45126,7 +45126,7 @@ impl Code {
 	#[must_use]
 	#[inline]
 	#[allow(unexpected_cfgs)]
-	pub(crate) const fn is_tile_stride_index(self) -> bool {
+	pub const fn is_tile_stride_index(self) -> bool {
 		#[cfg_attr(feature = "cargo-fmt", rustfmt::skip)]
 		match self {
 			// GENERATOR-BEGIN: TileStrideIndexTable

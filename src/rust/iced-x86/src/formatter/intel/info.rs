@@ -14,10 +14,10 @@ use alloc::vec::Vec;
 use core::mem;
 
 #[derive(Debug)]
-pub(super) struct InstrOpInfo<'a> {
-	pub(super) mnemonic: &'a FormatterString,
-	pub(super) flags: u16, // InstrOpInfoFlags
-	pub(super) op_count: u8,
+pub struct InstrOpInfo<'a> {
+	pub mnemonic: &'a FormatterString,
+	pub flags: u16, // InstrOpInfoFlags
+	pub op_count: u8,
 	op_kinds: [InstrOpKind; IcedConstants::MAX_OP_COUNT],
 	op_registers: [Register; IcedConstants::MAX_OP_COUNT],
 	op_indexes: [i8; IcedConstants::MAX_OP_COUNT],
@@ -29,11 +29,11 @@ impl<'a> InstrOpInfo<'a> {
 		unsafe { mem::transmute(op_kind as u8) }
 	}
 
-	pub(super) const fn op_register(&self, operand: u32) -> Register {
+	pub const fn op_register(&self, operand: u32) -> Register {
 		self.op_registers[operand as usize]
 	}
 
-	pub(super) fn op_kind(&self, operand: u32) -> InstrOpKind {
+	pub fn op_kind(&self, operand: u32) -> InstrOpKind {
 		if let Some(op_kind) = self.op_kinds.get(operand as usize) {
 			*op_kind
 		} else {
@@ -47,7 +47,7 @@ impl<'a> InstrOpInfo<'a> {
 		}
 	}
 
-	pub(super) fn instruction_index(&self, operand: u32) -> Option<u32> {
+	pub fn instruction_index(&self, operand: u32) -> Option<u32> {
 		let instruction_operand = if let Some(operand) = self.op_indexes.get(operand as usize) {
 			*operand
 		} else {
@@ -67,7 +67,7 @@ impl<'a> InstrOpInfo<'a> {
 	}
 
 	#[cfg(feature = "instr_info")]
-	pub(super) fn op_access(&self, operand: u32) -> Option<OpAccess> {
+	pub fn op_access(&self, operand: u32) -> Option<OpAccess> {
 		let instruction_operand = match operand {
 			0 => self.op_indexes[0],
 			1 => self.op_indexes[1],
@@ -91,7 +91,7 @@ impl<'a> InstrOpInfo<'a> {
 		}
 	}
 
-	pub(super) const fn operand_index(&self, instruction_operand: u32) -> Option<u32> {
+	pub const fn operand_index(&self, instruction_operand: u32) -> Option<u32> {
 		let index: i32 = if instruction_operand == self.op_indexes[0] as u32 {
 			0
 		} else if instruction_operand == self.op_indexes[1] as u32 {
@@ -209,7 +209,7 @@ impl InstrInfoConstants {
 	pub const OP_ACCESS_READ_WRITE: i8 = OP_ACCESS_INVALID;
 }
 
-pub(super) trait InstrInfo {
+pub trait InstrInfo {
 	fn op_info<'a>(&'a self, options: &FormatterOptions, instruction: &Instruction) -> InstrOpInfo<'a>;
 }
 
@@ -222,16 +222,16 @@ fn get_bitness(code_size: CodeSize) -> u32 {
 	CODESIZE_TO_BITNESS[code_size as usize]
 }
 
-pub(super) struct SimpleInstrInfo {
+pub struct SimpleInstrInfo {
 	mnemonic: FormatterString,
 	flags: u32,
 }
 
 impl SimpleInstrInfo {
-	pub(super) fn with_mnemonic(mnemonic: String) -> Self {
+	pub fn with_mnemonic(mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), flags: InstrOpInfoFlags::NONE }
 	}
-	pub(super) fn new(mnemonic: String, flags: u32) -> Self {
+	pub fn new(mnemonic: String, flags: u32) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), flags }
 	}
 }
@@ -243,13 +243,13 @@ impl InstrInfo for SimpleInstrInfo {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_cc {
+pub struct SimpleInstrInfo_cc {
 	mnemonics: Vec<FormatterString>,
 	cc_index: u32,
 }
 
 impl SimpleInstrInfo_cc {
-	pub(super) fn new(cc_index: u32, mnemonics: Vec<String>) -> Self {
+	pub fn new(cc_index: u32, mnemonics: Vec<String>) -> Self {
 		Self { mnemonics: FormatterString::with_strings(mnemonics), cc_index }
 	}
 }
@@ -263,13 +263,13 @@ impl InstrInfo for SimpleInstrInfo_cc {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_memsize {
+pub struct SimpleInstrInfo_memsize {
 	mnemonic: FormatterString,
 	bitness: u32,
 }
 
 impl SimpleInstrInfo_memsize {
-	pub(super) fn new(bitness: u32, mnemonic: String) -> Self {
+	pub fn new(bitness: u32, mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), bitness }
 	}
 }
@@ -287,12 +287,12 @@ impl InstrInfo for SimpleInstrInfo_memsize {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_StringIg1 {
+pub struct SimpleInstrInfo_StringIg1 {
 	mnemonic: FormatterString,
 }
 
 impl SimpleInstrInfo_StringIg1 {
-	pub(super) fn new(mnemonic: String) -> Self {
+	pub fn new(mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic) }
 	}
 }
@@ -307,12 +307,12 @@ impl InstrInfo for SimpleInstrInfo_StringIg1 {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_StringIg0 {
+pub struct SimpleInstrInfo_StringIg0 {
 	mnemonic: FormatterString,
 }
 
 impl SimpleInstrInfo_StringIg0 {
-	pub(super) fn new(mnemonic: String) -> Self {
+	pub fn new(mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic) }
 	}
 }
@@ -328,7 +328,7 @@ impl InstrInfo for SimpleInstrInfo_StringIg0 {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_nop {
+pub struct SimpleInstrInfo_nop {
 	mnemonic: FormatterString,
 	bitness: u32,
 	register: Register,
@@ -336,7 +336,7 @@ pub(super) struct SimpleInstrInfo_nop {
 }
 
 impl SimpleInstrInfo_nop {
-	pub(super) fn new(bitness: u32, mnemonic: String, register: Register) -> Self {
+	pub fn new(bitness: u32, mnemonic: String, register: Register) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), bitness, register, str_xchg: FormatterString::new_str("xchg") }
 	}
 }
@@ -362,17 +362,17 @@ impl InstrInfo for SimpleInstrInfo_nop {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_ST1 {
+pub struct SimpleInstrInfo_ST1 {
 	mnemonic: FormatterString,
 	flags: u32,
 	op0_access: i8,
 }
 
 impl SimpleInstrInfo_ST1 {
-	pub(super) fn with_mnemonic(mnemonic: String, flags: u32) -> Self {
+	pub fn with_mnemonic(mnemonic: String, flags: u32) -> Self {
 		SimpleInstrInfo_ST1::new(mnemonic, flags, false)
 	}
-	pub(super) fn new(mnemonic: String, flags: u32, is_load: bool) -> Self {
+	pub fn new(mnemonic: String, flags: u32, is_load: bool) -> Self {
 		Self {
 			mnemonic: FormatterString::new(mnemonic),
 			flags,
@@ -397,13 +397,13 @@ impl InstrInfo for SimpleInstrInfo_ST1 {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_ST2 {
+pub struct SimpleInstrInfo_ST2 {
 	mnemonic: FormatterString,
 	flags: u32,
 }
 
 impl SimpleInstrInfo_ST2 {
-	pub(super) fn new(mnemonic: String, flags: u32) -> Self {
+	pub fn new(mnemonic: String, flags: u32) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), flags }
 	}
 }
@@ -421,12 +421,12 @@ impl InstrInfo for SimpleInstrInfo_ST2 {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_maskmovq {
+pub struct SimpleInstrInfo_maskmovq {
 	mnemonic: FormatterString,
 }
 
 impl SimpleInstrInfo_maskmovq {
-	pub(super) fn new(mnemonic: String) -> Self {
+	pub fn new(mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic) }
 	}
 }
@@ -473,17 +473,17 @@ impl InstrInfo for SimpleInstrInfo_maskmovq {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_os {
+pub struct SimpleInstrInfo_os {
 	mnemonic: FormatterString,
 	bitness: u32,
 	flags: u32,
 }
 
 impl SimpleInstrInfo_os {
-	pub(super) fn with_mnemonic(bitness: u32, mnemonic: String) -> Self {
+	pub fn with_mnemonic(bitness: u32, mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), bitness, flags: InstrOpInfoFlags::NONE }
 	}
-	pub(super) fn new(bitness: u32, mnemonic: String, flags: u32) -> Self {
+	pub fn new(bitness: u32, mnemonic: String, flags: u32) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), bitness, flags }
 	}
 }
@@ -508,13 +508,13 @@ impl InstrInfo for SimpleInstrInfo_os {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_os_bnd {
+pub struct SimpleInstrInfo_os_bnd {
 	mnemonic: FormatterString,
 	bitness: u32,
 }
 
 impl SimpleInstrInfo_os_bnd {
-	pub(super) fn new(bitness: u32, mnemonic: String) -> Self {
+	pub fn new(bitness: u32, mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), bitness }
 	}
 }
@@ -540,13 +540,13 @@ impl InstrInfo for SimpleInstrInfo_os_bnd {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_as {
+pub struct SimpleInstrInfo_as {
 	mnemonic: FormatterString,
 	bitness: u32,
 }
 
 impl SimpleInstrInfo_as {
-	pub(super) fn new(bitness: u32, mnemonic: String) -> Self {
+	pub fn new(bitness: u32, mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), bitness }
 	}
 }
@@ -569,7 +569,7 @@ impl InstrInfo for SimpleInstrInfo_as {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_os_jcc {
+pub struct SimpleInstrInfo_os_jcc {
 	mnemonics: Vec<FormatterString>,
 	bitness: u32,
 	cc_index: u32,
@@ -577,10 +577,10 @@ pub(super) struct SimpleInstrInfo_os_jcc {
 }
 
 impl SimpleInstrInfo_os_jcc {
-	pub(super) fn with_mnemonic(bitness: u32, cc_index: u32, mnemonics: Vec<String>) -> Self {
+	pub fn with_mnemonic(bitness: u32, cc_index: u32, mnemonics: Vec<String>) -> Self {
 		Self { mnemonics: FormatterString::with_strings(mnemonics), bitness, cc_index, flags: InstrOpInfoFlags::NONE }
 	}
-	pub(super) fn new(bitness: u32, cc_index: u32, mnemonics: Vec<String>, flags: u32) -> Self {
+	pub fn new(bitness: u32, cc_index: u32, mnemonics: Vec<String>, flags: u32) -> Self {
 		Self { mnemonics: FormatterString::with_strings(mnemonics), bitness, cc_index, flags }
 	}
 }
@@ -613,7 +613,7 @@ impl InstrInfo for SimpleInstrInfo_os_jcc {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_os_loop {
+pub struct SimpleInstrInfo_os_loop {
 	mnemonics: Vec<FormatterString>,
 	bitness: u32,
 	cc_index: u32,
@@ -621,7 +621,7 @@ pub(super) struct SimpleInstrInfo_os_loop {
 }
 
 impl SimpleInstrInfo_os_loop {
-	pub(super) fn new(bitness: u32, cc_index: u32, register: Register, mnemonics: Vec<String>) -> Self {
+	pub fn new(bitness: u32, cc_index: u32, register: Register, mnemonics: Vec<String>) -> Self {
 		Self { mnemonics: FormatterString::with_strings(mnemonics), bitness, cc_index, register }
 	}
 }
@@ -661,12 +661,12 @@ impl InstrInfo for SimpleInstrInfo_os_loop {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_movabs {
+pub struct SimpleInstrInfo_movabs {
 	mnemonic: FormatterString,
 }
 
 impl SimpleInstrInfo_movabs {
-	pub(super) fn new(mnemonic: String) -> Self {
+	pub fn new(mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic) }
 	}
 }
@@ -697,12 +697,12 @@ impl InstrInfo for SimpleInstrInfo_movabs {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_opmask_op {
+pub struct SimpleInstrInfo_opmask_op {
 	mnemonic: FormatterString,
 }
 
 impl SimpleInstrInfo_opmask_op {
-	pub(super) fn new(mnemonic: String) -> Self {
+	pub fn new(mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic) }
 	}
 }
@@ -727,13 +727,13 @@ impl InstrInfo for SimpleInstrInfo_opmask_op {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_bnd {
+pub struct SimpleInstrInfo_bnd {
 	mnemonic: FormatterString,
 	flags: u32,
 }
 
 impl SimpleInstrInfo_bnd {
-	pub(super) fn new(mnemonic: String, flags: u32) -> Self {
+	pub fn new(mnemonic: String, flags: u32) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), flags }
 	}
 }
@@ -749,13 +749,13 @@ impl InstrInfo for SimpleInstrInfo_bnd {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_ST_STi {
+pub struct SimpleInstrInfo_ST_STi {
 	mnemonic: FormatterString,
 	pseudo_op: bool,
 }
 
 impl SimpleInstrInfo_ST_STi {
-	pub(super) fn new(mnemonic: String, pseudo_op: bool) -> Self {
+	pub fn new(mnemonic: String, pseudo_op: bool) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), pseudo_op }
 	}
 }
@@ -777,13 +777,13 @@ impl InstrInfo for SimpleInstrInfo_ST_STi {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_STi_ST {
+pub struct SimpleInstrInfo_STi_ST {
 	mnemonic: FormatterString,
 	pseudo_op: bool,
 }
 
 impl SimpleInstrInfo_STi_ST {
-	pub(super) fn new(mnemonic: String, pseudo_op: bool) -> Self {
+	pub fn new(mnemonic: String, pseudo_op: bool) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), pseudo_op }
 	}
 }
@@ -805,13 +805,13 @@ impl InstrInfo for SimpleInstrInfo_STi_ST {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_pops {
+pub struct SimpleInstrInfo_pops {
 	mnemonic: FormatterString,
 	pseudo_ops: &'static [FormatterString],
 }
 
 impl SimpleInstrInfo_pops {
-	pub(super) fn new(mnemonic: String, pseudo_ops: &'static [FormatterString]) -> Self {
+	pub fn new(mnemonic: String, pseudo_ops: &'static [FormatterString]) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), pseudo_ops }
 	}
 
@@ -838,13 +838,13 @@ impl InstrInfo for SimpleInstrInfo_pops {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_pclmulqdq {
+pub struct SimpleInstrInfo_pclmulqdq {
 	mnemonic: FormatterString,
 	pseudo_ops: &'static [FormatterString],
 }
 
 impl SimpleInstrInfo_pclmulqdq {
-	pub(super) fn new(mnemonic: String, pseudo_ops: &'static [FormatterString]) -> Self {
+	pub fn new(mnemonic: String, pseudo_ops: &'static [FormatterString]) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), pseudo_ops }
 	}
 }
@@ -870,12 +870,12 @@ impl InstrInfo for SimpleInstrInfo_pclmulqdq {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_imul {
+pub struct SimpleInstrInfo_imul {
 	mnemonic: FormatterString,
 }
 
 impl SimpleInstrInfo_imul {
-	pub(super) fn new(mnemonic: String) -> Self {
+	pub fn new(mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic) }
 	}
 }
@@ -900,12 +900,12 @@ impl InstrInfo for SimpleInstrInfo_imul {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_Reg16 {
+pub struct SimpleInstrInfo_Reg16 {
 	mnemonic: FormatterString,
 }
 
 impl SimpleInstrInfo_Reg16 {
-	pub(super) fn new(mnemonic: String) -> Self {
+	pub fn new(mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic) }
 	}
 }
@@ -922,12 +922,12 @@ impl InstrInfo for SimpleInstrInfo_Reg16 {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_Reg32 {
+pub struct SimpleInstrInfo_Reg32 {
 	mnemonic: FormatterString,
 }
 
 impl SimpleInstrInfo_Reg32 {
-	pub(super) fn new(mnemonic: String) -> Self {
+	pub fn new(mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic) }
 	}
 }
@@ -944,13 +944,13 @@ impl InstrInfo for SimpleInstrInfo_Reg32 {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_reg {
+pub struct SimpleInstrInfo_reg {
 	mnemonic: FormatterString,
 	register: Register,
 }
 
 impl SimpleInstrInfo_reg {
-	pub(super) fn new(mnemonic: String, register: Register) -> Self {
+	pub fn new(mnemonic: String, register: Register) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), register }
 	}
 }
@@ -972,13 +972,13 @@ impl InstrInfo for SimpleInstrInfo_reg {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_invlpga {
+pub struct SimpleInstrInfo_invlpga {
 	mnemonic: FormatterString,
 	bitness: u32,
 }
 
 impl SimpleInstrInfo_invlpga {
-	pub(super) fn new(bitness: u32, mnemonic: String) -> Self {
+	pub fn new(bitness: u32, mnemonic: String) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), bitness }
 	}
 }
@@ -1003,13 +1003,13 @@ impl InstrInfo for SimpleInstrInfo_invlpga {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_DeclareData {
+pub struct SimpleInstrInfo_DeclareData {
 	mnemonic: FormatterString,
 	op_kind: InstrOpKind,
 }
 
 impl SimpleInstrInfo_DeclareData {
-	pub(super) fn new(code: Code, mnemonic: String) -> Self {
+	pub fn new(code: Code, mnemonic: String) -> Self {
 		Self {
 			mnemonic: FormatterString::new(mnemonic),
 			op_kind: match code {
@@ -1042,13 +1042,13 @@ impl InstrInfo for SimpleInstrInfo_DeclareData {
 }
 
 #[allow(non_camel_case_types)]
-pub(super) struct SimpleInstrInfo_bcst {
+pub struct SimpleInstrInfo_bcst {
 	mnemonic: FormatterString,
 	flags_no_broadcast: u32,
 }
 
 impl SimpleInstrInfo_bcst {
-	pub(super) fn new(mnemonic: String, flags_no_broadcast: u32) -> Self {
+	pub fn new(mnemonic: String, flags_no_broadcast: u32) -> Self {
 		Self { mnemonic: FormatterString::new(mnemonic), flags_no_broadcast }
 	}
 }

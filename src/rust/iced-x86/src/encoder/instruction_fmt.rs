@@ -10,7 +10,7 @@ use alloc::string::String;
 use core::char;
 use core::fmt::Write;
 
-pub(super) struct InstructionFormatter<'a, 'b> {
+pub struct InstructionFormatter<'a, 'b> {
 	op_code: &'a OpCodeInfo,
 	sb: &'b mut String,
 	r32_count: u32,
@@ -52,7 +52,7 @@ static CONV_FN_NAMES: [&str; 13] = [
 
 impl<'a, 'b> InstructionFormatter<'a, 'b> {
 	#[allow(unused_mut)]
-	pub(super) fn new(op_code: &'a OpCodeInfo, fmt_opt: InstrStrFmtOption, sb: &'b mut String) -> InstructionFormatter<'a, 'b> {
+	pub fn new(op_code: &'a OpCodeInfo, fmt_opt: InstrStrFmtOption, sb: &'b mut String) -> InstructionFormatter<'a, 'b> {
 		let mut no_vec_index = false;
 		let mut swap_vec_index_12 = false;
 		let mut no_gpr_suffix = false;
@@ -283,7 +283,7 @@ impl<'a, 'b> InstructionFormatter<'a, 'b> {
 	}
 
 	#[allow(unexpected_cfgs)]
-	pub(super) fn format(&mut self) -> String {
+	pub fn format(&mut self) -> String {
 		if !self.op_code.is_instruction() {
 			match self.op_code.code() {
 				// GENERATOR-BEGIN: InstrFmtNotInstructionString

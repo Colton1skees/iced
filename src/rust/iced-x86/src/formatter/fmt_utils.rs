@@ -31,7 +31,7 @@ static TABS_TABLE: [&str; 4] = [
 	"\t\t\t\t",
 ];
 
-pub(super) fn add_tabs(output: &mut dyn FormatterOutput, mut column: u32, mut first_operand_char_index: u32, tab_size: u32) {
+pub fn add_tabs(output: &mut dyn FormatterOutput, mut column: u32, mut first_operand_char_index: u32, tab_size: u32) {
 	const MAX_FIRST_OPERAND_CHAR_INDEX: u32 = 256;
 	first_operand_char_index = cmp::min(first_operand_char_index, MAX_FIRST_OPERAND_CHAR_INDEX);
 
@@ -66,13 +66,13 @@ fn add_strings(output: &mut dyn FormatterOutput, strings: &[&str], count: u32) {
 
 #[must_use]
 #[inline]
-pub(super) fn is_call(kind: FormatterFlowControl) -> bool {
+pub fn is_call(kind: FormatterFlowControl) -> bool {
 	kind == FormatterFlowControl::NearCall || kind == FormatterFlowControl::FarCall
 }
 
 #[must_use]
 #[allow(unexpected_cfgs)]
-pub(super) fn get_flow_control(instruction: &Instruction) -> FormatterFlowControl {
+pub fn get_flow_control(instruction: &Instruction) -> FormatterFlowControl {
 	#[cfg_attr(feature = "cargo-fmt", rustfmt::skip)]
 	match instruction.code() {
 		// GENERATOR-BEGIN: FormatterFlowControlSwitch
@@ -234,17 +234,17 @@ pub(super) fn get_flow_control(instruction: &Instruction) -> FormatterFlowContro
 	}
 }
 
-pub(super) const fn show_rep_or_repe_prefix(code: Code, options: &FormatterOptions) -> bool {
+pub const fn show_rep_or_repe_prefix(code: Code, options: &FormatterOptions) -> bool {
 	show_rep_or_repe_prefix_bool(code, options.show_useless_prefixes())
 }
 
-pub(super) const fn show_repne_prefix(code: Code, options: &FormatterOptions) -> bool {
+pub const fn show_repne_prefix(code: Code, options: &FormatterOptions) -> bool {
 	show_repne_prefix_bool(code, options.show_useless_prefixes())
 }
 
 #[must_use]
 #[inline]
-pub(super) fn get_segment_register_prefix_kind(register: Register) -> PrefixKind {
+pub fn get_segment_register_prefix_kind(register: Register) -> PrefixKind {
 	debug_assert!(
 		register == Register::ES
 			|| register == Register::CS
@@ -262,16 +262,16 @@ pub(super) fn get_segment_register_prefix_kind(register: Register) -> PrefixKind
 	unsafe { mem::transmute(((register as u32 - Register::ES as u32) + PrefixKind::ES as u32) as PrefixKindUnderlyingType) }
 }
 
-pub(super) const fn show_index_scale(instruction: &Instruction, options: &FormatterOptions) -> bool {
+pub const fn show_index_scale(instruction: &Instruction, options: &FormatterOptions) -> bool {
 	options.show_useless_prefixes() || !instruction.code().ignores_index()
 }
 
-pub(super) fn show_segment_prefix(default_seg_reg: Register, instruction: &Instruction, options: &FormatterOptions) -> bool {
+pub fn show_segment_prefix(default_seg_reg: Register, instruction: &Instruction, options: &FormatterOptions) -> bool {
 	show_segment_prefix_bool(default_seg_reg, instruction, options.show_useless_prefixes())
 }
 
 #[allow(unused_variables)]
-pub(super) fn can_show_rounding_control(instruction: &Instruction, options: &FormatterOptions) -> bool {
+pub fn can_show_rounding_control(instruction: &Instruction, options: &FormatterOptions) -> bool {
 	#[cfg(not(feature = "no_evex"))]
 	{
 		let code = instruction.code();

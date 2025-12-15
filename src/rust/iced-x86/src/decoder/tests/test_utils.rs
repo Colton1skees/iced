@@ -16,7 +16,7 @@ use std::fs::File;
 use std::io::prelude::*;
 use std::io::BufReader;
 
-pub(crate) struct DecoderTestInfo {
+pub struct DecoderTestInfo {
 	bitness: u32,
 	code: Code,
 	hex_bytes: String,
@@ -29,27 +29,27 @@ pub(crate) struct DecoderTestInfo {
 }
 
 impl DecoderTestInfo {
-	pub(crate) fn bitness(&self) -> u32 {
+	pub fn bitness(&self) -> u32 {
 		self.bitness
 	}
-	pub(crate) fn code(&self) -> Code {
+	pub fn code(&self) -> Code {
 		self.code
 	}
-	pub(crate) fn hex_bytes(&self) -> &str {
+	pub fn hex_bytes(&self) -> &str {
 		&self.hex_bytes
 	}
-	pub(crate) fn ip(&self) -> u64 {
+	pub fn ip(&self) -> u64 {
 		self.ip
 	}
 	#[cfg(feature = "encoder")]
-	pub(crate) fn encoded_hex_bytes(&self) -> &str {
+	pub fn encoded_hex_bytes(&self) -> &str {
 		&self.encoded_hex_bytes
 	}
-	pub(crate) fn decoder_options(&self) -> u32 {
+	pub fn decoder_options(&self) -> u32 {
 		self.decoder_options
 	}
 	#[cfg(feature = "op_code_info")]
-	pub(crate) fn decoder_test_options(&self) -> u32 {
+	pub fn decoder_test_options(&self) -> u32 {
 		self.decoder_test_options
 	}
 }
@@ -100,32 +100,32 @@ fn read_code_values(name: &str) -> HashSet<Code> {
 	h
 }
 
-pub(crate) fn not_decoded() -> &'static HashSet<Code> {
+pub fn not_decoded() -> &'static HashSet<Code> {
 	&NOT_DECODED
 }
 
-pub(crate) fn not_decoded32_only() -> &'static HashSet<Code> {
+pub fn not_decoded32_only() -> &'static HashSet<Code> {
 	&NOT_DECODED32_ONLY
 }
 
-pub(crate) fn not_decoded64_only() -> &'static HashSet<Code> {
+pub fn not_decoded64_only() -> &'static HashSet<Code> {
 	&NOT_DECODED64_ONLY
 }
 
-pub(crate) fn code32_only() -> &'static HashSet<Code> {
+pub fn code32_only() -> &'static HashSet<Code> {
 	&CODE32_ONLY
 }
 
-pub(crate) fn code64_only() -> &'static HashSet<Code> {
+pub fn code64_only() -> &'static HashSet<Code> {
 	&CODE64_ONLY
 }
 
 #[cfg(feature = "encoder")]
-pub(crate) fn encoder_tests(include_other_tests: bool, include_invalid: bool) -> Vec<DecoderTestInfo> {
+pub fn encoder_tests(include_other_tests: bool, include_invalid: bool) -> Vec<DecoderTestInfo> {
 	get_tests(include_other_tests, include_invalid, Some(true))
 }
 
-pub(crate) fn decoder_tests(include_other_tests: bool, include_invalid: bool) -> Vec<DecoderTestInfo> {
+pub fn decoder_tests(include_other_tests: bool, include_invalid: bool) -> Vec<DecoderTestInfo> {
 	get_tests(include_other_tests, include_invalid, None)
 }
 

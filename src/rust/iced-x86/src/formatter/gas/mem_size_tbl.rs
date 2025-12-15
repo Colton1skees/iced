@@ -67,7 +67,7 @@ static BCST_TO_DATA: [u8; 50] = [
 // GENERATOR-END: BcstTo
 
 lazy_static! {
-	pub(super) static ref MEM_SIZE_TBL: Box<[&'static FormatterString; IcedConstants::MEMORY_SIZE_ENUM_COUNT]> = {
+	pub static ref MEM_SIZE_TBL: Box<[&'static FormatterString; IcedConstants::MEMORY_SIZE_ENUM_COUNT]> = {
 		let mut v = Vec::with_capacity(IcedConstants::MEMORY_SIZE_ENUM_COUNT);
 		let c = &*FORMATTER_CONSTANTS;
 		for _ in 0..IcedConstants::FIRST_BROADCAST_MEMORY_SIZE as usize {

@@ -9,10 +9,10 @@ use alloc::vec::Vec;
 use core::convert::TryInto;
 use lazy_static::lazy_static;
 
-pub(super) struct Info {
-	pub(super) keywords: &'static [&'static FormatterString],
-	pub(super) size: u32,
-	pub(super) is_broadcast: bool,
+pub struct Info {
+	pub keywords: &'static [&'static FormatterString],
+	pub size: u32,
+	pub is_broadcast: bool,
 }
 
 // GENERATOR-BEGIN: ConstData
@@ -210,7 +210,7 @@ static MEM_SIZE_TBL_DATA: [u16; 162] = [
 // GENERATOR-END: MemorySizes
 
 lazy_static! {
-	pub(super) static ref MEM_SIZE_TBL: Box<[Info; IcedConstants::MEMORY_SIZE_ENUM_COUNT]> = {
+	pub static ref MEM_SIZE_TBL: Box<[Info; IcedConstants::MEMORY_SIZE_ENUM_COUNT]> = {
 		let mut v = Vec::with_capacity(IcedConstants::MEMORY_SIZE_ENUM_COUNT);
 		let ac = &*ARRAY_CONSTS;
 		for (i, &d) in MEM_SIZE_TBL_DATA.iter().enumerate() {

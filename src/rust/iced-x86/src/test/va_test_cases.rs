@@ -7,7 +7,7 @@ use crate::test_utils::get_instruction_unit_tests_dir;
 use lazy_static::lazy_static;
 
 lazy_static! {
-	pub(crate) static ref VA_TEST_CASES: Vec<VirtualAddressTestCase> = read_va_test_cases();
+	pub static ref VA_TEST_CASES: Vec<VirtualAddressTestCase> = read_va_test_cases();
 }
 
 fn read_va_test_cases() -> Vec<VirtualAddressTestCase> {

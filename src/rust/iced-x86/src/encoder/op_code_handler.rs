@@ -20,28 +20,27 @@ use core::mem;
 // All handlers are `#[repr(C)]` structs so the OpCodeHandler fields are always at the same offsets.
 
 #[repr(C)]
-pub(crate) struct OpCodeHandler {
-	pub(super) encode: fn(self_ptr: *const OpCodeHandler, encoder: &mut Encoder, instruction: &Instruction),
-	pub(super) try_convert_to_disp8n:
-		Option<fn(self_ptr: *const OpCodeHandler, encoder: &mut Encoder, instruction: &Instruction, displ: i32) -> Option<i8>>,
-	pub(crate) operands: Box<[&'static (dyn Op + Sync)]>,
-	pub(super) op_code: u32,
-	pub(super) group_index: i32,
-	pub(super) rm_group_index: i32,
-	pub(super) enc_flags3: u32, // EncFlags3
-	pub(super) op_size: CodeSize,
-	pub(super) addr_size: CodeSize,
-	pub(super) is_2byte_opcode: bool,
-	pub(super) is_special_instr: bool,
+pub struct OpCodeHandler {
+	pub encode: fn(self_ptr: *const OpCodeHandler, encoder: &mut Encoder, instruction: &Instruction),
+	pub try_convert_to_disp8n: Option<fn(self_ptr: *const OpCodeHandler, encoder: &mut Encoder, instruction: &Instruction, displ: i32) -> Option<i8>>,
+	pub operands: Box<[&'static (dyn Op + Sync)]>,
+	pub op_code: u32,
+	pub group_index: i32,
+	pub rm_group_index: i32,
+	pub enc_flags3: u32, // EncFlags3
+	pub op_size: CodeSize,
+	pub addr_size: CodeSize,
+	pub is_2byte_opcode: bool,
+	pub is_special_instr: bool,
 }
 
 #[repr(C)]
-pub(super) struct InvalidHandler {
-	pub(super) base: OpCodeHandler,
+pub struct InvalidHandler {
+	pub base: OpCodeHandler,
 }
 
 impl InvalidHandler {
-	pub(super) fn new() -> Self {
+	pub fn new() -> Self {
 		Self {
 			base: OpCodeHandler {
 				encode: Self::encode,
@@ -59,7 +58,7 @@ impl InvalidHandler {
 		}
 	}
 
-	pub(super) const ERROR_MESSAGE: &'static str = "Can't encode an invalid instruction";
+	pub const ERROR_MESSAGE: &'static str = "Can't encode an invalid instruction";
 
 	fn encode(_self_ptr: *const OpCodeHandler, encoder: &mut Encoder, _instruction: &Instruction) {
 		encoder.set_error_message_str(Self::ERROR_MESSAGE);
@@ -67,13 +66,13 @@ impl InvalidHandler {
 }
 
 #[repr(C)]
-pub(super) struct DeclareDataHandler {
+pub struct DeclareDataHandler {
 	base: OpCodeHandler,
 	elem_size: u32,
 }
 
 impl DeclareDataHandler {
-	pub(super) fn new(code: Code) -> Self {
+	pub fn new(code: Code) -> Self {
 		Self {
 			base: OpCodeHandler {
 				encode: Self::encode,
@@ -114,12 +113,12 @@ impl DeclareDataHandler {
 }
 
 #[repr(C)]
-pub(super) struct ZeroBytesHandler {
+pub struct ZeroBytesHandler {
 	base: OpCodeHandler,
 }
 
 impl ZeroBytesHandler {
-	pub(super) fn new(_code: Code) -> Self {
+	pub fn new(_code: Code) -> Self {
 		Self {
 			base: OpCodeHandler {
 				encode: Self::encode,
@@ -145,7 +144,7 @@ const fn get_op_code(enc_flags2: u32) -> u32 {
 }
 
 #[repr(C)]
-pub(super) struct LegacyHandler {
+pub struct LegacyHandler {
 	base: OpCodeHandler,
 	table_byte1: u32,
 	table_byte2: u32,
@@ -153,7 +152,7 @@ pub(super) struct LegacyHandler {
 }
 
 impl LegacyHandler {
-	pub(super) fn new(enc_flags1: u32, enc_flags2: u32, enc_flags3: u32) -> Self {
+	pub fn new(enc_flags1: u32, enc_flags2: u32, enc_flags3: u32) -> Self {
 		let group_index = if (enc_flags2 & EncFlags2::HAS_GROUP_INDEX) == 0 { -1 } else { ((enc_flags2 >> EncFlags2::GROUP_INDEX_SHIFT) & 7) as i32 };
 		let rm_group_index =
 			if (enc_flags3 & EncFlags3::HAS_RM_GROUP_INDEX) == 0 { -1 } else { ((enc_flags2 >> EncFlags2::GROUP_INDEX_SHIFT) & 7) as i32 };
@@ -265,7 +264,7 @@ impl LegacyHandler {
 
 #[cfg(not(feature = "no_vex"))]
 #[repr(C)]
-pub(super) struct VexHandler {
+pub struct VexHandler {
 	base: OpCodeHandler,
 	table: u32,
 	last_byte: u32,
@@ -276,7 +275,7 @@ pub(super) struct VexHandler {
 
 #[cfg(not(feature = "no_vex"))]
 impl VexHandler {
-	pub(super) fn new(enc_flags1: u32, enc_flags2: u32, enc_flags3: u32) -> Self {
+	pub fn new(enc_flags1: u32, enc_flags2: u32, enc_flags3: u32) -> Self {
 		let group_index = if (enc_flags2 & EncFlags2::HAS_GROUP_INDEX) == 0 { -1 } else { ((enc_flags2 >> EncFlags2::GROUP_INDEX_SHIFT) & 7) as i32 };
 		let rm_group_index =
 			if (enc_flags3 & EncFlags3::HAS_RM_GROUP_INDEX) == 0 { -1 } else { ((enc_flags2 >> EncFlags2::GROUP_INDEX_SHIFT) & 7) as i32 };
@@ -395,7 +394,7 @@ impl VexHandler {
 
 #[cfg(not(feature = "no_xop"))]
 #[repr(C)]
-pub(super) struct XopHandler {
+pub struct XopHandler {
 	base: OpCodeHandler,
 	table: u32,
 	last_byte: u32,
@@ -403,7 +402,7 @@ pub(super) struct XopHandler {
 
 #[cfg(not(feature = "no_xop"))]
 impl XopHandler {
-	pub(super) fn new(enc_flags1: u32, enc_flags2: u32, enc_flags3: u32) -> Self {
+	pub fn new(enc_flags1: u32, enc_flags2: u32, enc_flags3: u32) -> Self {
 		const _: () = assert!(XopOpCodeTable::MAP8 as u32 == 0);
 		const _: () = assert!(XopOpCodeTable::MAP9 as u32 == 1);
 		const _: () = assert!(XopOpCodeTable::MAP10 as u32 == 2);
@@ -493,7 +492,7 @@ impl XopHandler {
 
 #[cfg(not(feature = "no_evex"))]
 #[repr(C)]
-pub(super) struct EvexHandler {
+pub struct EvexHandler {
 	base: OpCodeHandler,
 	table: u32,
 	p1_bits: u32,
@@ -506,7 +505,7 @@ pub(super) struct EvexHandler {
 
 #[cfg(not(feature = "no_evex"))]
 impl EvexHandler {
-	pub(super) fn new(enc_flags1: u32, enc_flags2: u32, enc_flags3: u32) -> Self {
+	pub fn new(enc_flags1: u32, enc_flags2: u32, enc_flags3: u32) -> Self {
 		let group_index = if (enc_flags2 & EncFlags2::HAS_GROUP_INDEX) == 0 { -1 } else { ((enc_flags2 >> EncFlags2::GROUP_INDEX_SHIFT) & 7) as i32 };
 		let rm_group_index =
 			if (enc_flags3 & EncFlags3::HAS_RM_GROUP_INDEX) == 0 { -1 } else { ((enc_flags2 >> EncFlags2::GROUP_INDEX_SHIFT) & 7) as i32 };
@@ -675,7 +674,7 @@ impl EvexHandler {
 
 #[cfg(feature = "mvex")]
 #[repr(C)]
-pub(super) struct MvexHandler {
+pub struct MvexHandler {
 	base: OpCodeHandler,
 	table: u32,
 	p1_bits: u32,
@@ -685,7 +684,7 @@ pub(super) struct MvexHandler {
 
 #[cfg(feature = "mvex")]
 impl MvexHandler {
-	pub(super) fn new(enc_flags1: u32, enc_flags2: u32, enc_flags3: u32) -> Self {
+	pub fn new(enc_flags1: u32, enc_flags2: u32, enc_flags3: u32) -> Self {
 		let group_index = if (enc_flags2 & EncFlags2::HAS_GROUP_INDEX) == 0 { -1 } else { ((enc_flags2 >> EncFlags2::GROUP_INDEX_SHIFT) & 7) as i32 };
 		let rm_group_index =
 			if (enc_flags3 & EncFlags3::HAS_RM_GROUP_INDEX) == 0 { -1 } else { ((enc_flags2 >> EncFlags2::GROUP_INDEX_SHIFT) & 7) as i32 };
@@ -871,14 +870,14 @@ impl MvexHandler {
 
 #[cfg(not(feature = "no_d3now"))]
 #[repr(C)]
-pub(super) struct D3nowHandler {
+pub struct D3nowHandler {
 	base: OpCodeHandler,
 	immediate: u32,
 }
 
 #[cfg(not(feature = "no_d3now"))]
 impl D3nowHandler {
-	pub(super) fn new(enc_flags2: u32, enc_flags3: u32) -> Self {
+	pub fn new(enc_flags2: u32, enc_flags3: u32) -> Self {
 		let mut operands = Vec::with_capacity(2);
 		static D3NOW_TABLE: [&(dyn Op + Sync); 2] =
 			[&OpModRM_reg { reg_lo: Register::MM0, reg_hi: Register::MM7 }, &OpModRM_rm { reg_lo: Register::MM0, reg_hi: Register::MM7 }];

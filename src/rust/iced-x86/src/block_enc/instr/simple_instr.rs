@@ -5,12 +5,12 @@ use crate::block_enc::instr::*;
 use crate::block_enc::*;
 use crate::iced_error::IcedError;
 
-pub(super) struct SimpleInstr {
+pub struct SimpleInstr {
 	instruction: Instruction,
 }
 
 impl SimpleInstr {
-	pub(super) fn new(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Self {
+	pub fn new(block_encoder: &mut BlockEncInt, base: &mut InstrBase, instruction: &Instruction) -> Self {
 		base.done = true;
 		base.size = block_encoder.get_instruction_size(instruction, instruction.ip());
 		Self { instruction: *instruction }

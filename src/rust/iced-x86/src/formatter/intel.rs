@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (C) 2018-present iced project and contributors
 
-pub(super) mod enums;
+pub mod enums;
 mod fmt_data;
 mod fmt_tbl;
 mod info;

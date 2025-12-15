@@ -4,13 +4,13 @@
 use crate::*;
 
 #[derive(Default)]
-pub(super) struct MemorySizeInfoTestCase {
+pub struct MemorySizeInfoTestCase {
 	#[allow(dead_code)]
-	pub(super) line_number: u32,
-	pub(super) memory_size: MemorySize,
-	pub(super) size: usize,
-	pub(super) element_size: usize,
-	pub(super) element_type: MemorySize,
-	pub(super) element_count: usize,
-	pub(super) flags: u32, // MemorySizeFlags
+	pub line_number: u32,
+	pub memory_size: MemorySize,
+	pub size: usize,
+	pub element_size: usize,
+	pub element_type: MemorySize,
+	pub element_count: usize,
+	pub flags: u32, // MemorySizeFlags
 }

@@ -10,12 +10,12 @@
 #[derive(Debug, Default, Copy, Clone, Eq, PartialEq, Hash)]
 #[allow(dead_code)]
 pub struct ConstantOffsets {
-	pub(crate) displacement_offset: u8,
-	pub(crate) displacement_size: u8,
-	pub(crate) immediate_offset: u8,
-	pub(crate) immediate_size: u8,
-	pub(crate) immediate_offset2: u8,
-	pub(crate) immediate_size2: u8,
+	pub displacement_offset: u8,
+	pub displacement_size: u8,
+	pub immediate_offset: u8,
+	pub immediate_size: u8,
+	pub immediate_offset2: u8,
+	pub immediate_size2: u8,
 	pad1: u8,
 	pad2: u8,
 }

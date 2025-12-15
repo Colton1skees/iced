@@ -14,7 +14,7 @@ fn create_fmt2(symbol_resolver: Option<Box<dyn SymbolResolver>>, options_provide
 	Box::new(MasmFormatter::with_options(symbol_resolver, options_provider))
 }
 
-pub(super) fn create_memdefault() -> Box<MasmFormatter> {
+pub fn create_memdefault() -> Box<MasmFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Default);
 	fmt.options_mut().set_show_branch_size(false);
@@ -25,7 +25,7 @@ pub(super) fn create_memdefault() -> Box<MasmFormatter> {
 	fmt
 }
 
-pub(super) fn create_memalways() -> Box<MasmFormatter> {
+pub fn create_memalways() -> Box<MasmFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Always);
 	fmt.options_mut().set_show_branch_size(true);
@@ -36,7 +36,7 @@ pub(super) fn create_memalways() -> Box<MasmFormatter> {
 	fmt
 }
 
-pub(super) fn create_memminimum() -> Box<MasmFormatter> {
+pub fn create_memminimum() -> Box<MasmFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Minimal);
 	fmt.options_mut().set_show_branch_size(true);
@@ -47,7 +47,7 @@ pub(super) fn create_memminimum() -> Box<MasmFormatter> {
 	fmt
 }
 
-pub(super) fn create() -> Box<MasmFormatter> {
+pub fn create() -> Box<MasmFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Always);
 	fmt.options_mut().set_show_branch_size(true);
@@ -55,7 +55,7 @@ pub(super) fn create() -> Box<MasmFormatter> {
 	fmt
 }
 
-pub(super) fn create_options() -> Box<MasmFormatter> {
+pub fn create_options() -> Box<MasmFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Default);
 	fmt.options_mut().set_show_branch_size(false);
@@ -63,11 +63,11 @@ pub(super) fn create_options() -> Box<MasmFormatter> {
 	fmt
 }
 
-pub(super) fn create_registers() -> Box<MasmFormatter> {
+pub fn create_registers() -> Box<MasmFormatter> {
 	create_fmt()
 }
 
-pub(super) fn create_numbers() -> Box<MasmFormatter> {
+pub fn create_numbers() -> Box<MasmFormatter> {
 	let mut fmt = create_fmt();
 	fmt.options_mut().set_uppercase_hex(true);
 	fmt.options_mut().set_hex_prefix("");
@@ -81,7 +81,7 @@ pub(super) fn create_numbers() -> Box<MasmFormatter> {
 	fmt
 }
 
-pub(super) fn create_resolver(symbol_resolver: Box<dyn SymbolResolver>) -> Box<MasmFormatter> {
+pub fn create_resolver(symbol_resolver: Box<dyn SymbolResolver>) -> Box<MasmFormatter> {
 	let mut fmt = create_fmt2(Some(symbol_resolver), None);
 	fmt.options_mut().set_memory_size_options(MemorySizeOptions::Default);
 	fmt.options_mut().set_show_branch_size(false);

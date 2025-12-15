@@ -140,7 +140,7 @@ mod encoder;
 mod enums;
 #[cfg(any(feature = "gas", feature = "intel", feature = "masm", feature = "nasm", feature = "fast_fmt"))]
 mod formatter;
-pub(crate) mod iced_constants;
+pub mod iced_constants;
 mod iced_error;
 mod iced_features;
 #[cfg(feature = "instr_info")]
@@ -158,9 +158,9 @@ mod mnemonics;
 mod mvex;
 mod register;
 #[cfg(test)]
-pub(crate) mod test;
+pub mod test;
 #[cfg(test)]
-pub(crate) mod test_utils;
+pub mod test_utils;
 #[cfg(any(feature = "decoder", feature = "encoder"))]
 mod tuple_type_tbl;
 
@@ -236,7 +236,7 @@ pub unsafe extern "C" fn dump_tables(iv: i128) -> Code {
 		println!("-----------------------------------");
 	}
 
-	let tables = [OpCodeHandler_Group8x8::decode];
+	//let tables = [OpCodeHandler_Group8x8::decode];
 
 	let mut inst = Instruction::default();
 	decoder.decode_out(&mut inst);

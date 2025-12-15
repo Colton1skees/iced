@@ -4,7 +4,7 @@
 mod create;
 #[cfg(feature = "op_code_info")]
 mod dec_enc;
-pub(crate) mod non_decoded_tests;
+pub mod non_decoded_tests;
 #[cfg(feature = "op_code_info")]
 mod op_code_test_case;
 #[cfg(feature = "op_code_info")]

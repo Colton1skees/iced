@@ -38,14 +38,14 @@ impl Default for SymResString<'_> {
 	}
 }
 impl SymResString<'_> {
-	pub(super) fn to_owned<'b>(self) -> SymResString<'b> {
+	pub fn to_owned<'b>(self) -> SymResString<'b> {
 		match self {
 			SymResString::Str(s) => SymResString::String(String::from(s)),
 			SymResString::String(s) => SymResString::String(s),
 		}
 	}
 
-	pub(super) fn to_owned2<'b>(&self) -> SymResString<'b> {
+	pub fn to_owned2<'b>(&self) -> SymResString<'b> {
 		match self {
 			&SymResString::Str(s) => SymResString::String(String::from(s)),
 			SymResString::String(s) => SymResString::String(s.clone()),
@@ -87,11 +87,11 @@ impl<'a> SymResTextPart<'a> {
 		Self { text: SymResString::String(text), color }
 	}
 
-	pub(super) fn to_owned<'b>(self) -> SymResTextPart<'b> {
+	pub fn to_owned<'b>(self) -> SymResTextPart<'b> {
 		SymResTextPart { text: self.text.to_owned(), color: self.color }
 	}
 
-	pub(super) fn to_owned2<'b>(&self) -> SymResTextPart<'b> {
+	pub fn to_owned2<'b>(&self) -> SymResTextPart<'b> {
 		SymResTextPart { text: self.text.to_owned2(), color: self.color }
 	}
 }
@@ -154,7 +154,7 @@ impl<'a> SymResTextInfo<'a> {
 		SymResTextInfo::TextVec(text)
 	}
 
-	pub(super) fn to_owned<'b>(self, vec: &'b mut Vec<SymResTextPart<'b>>) -> SymResTextInfo<'b> {
+	pub fn to_owned<'b>(self, vec: &'b mut Vec<SymResTextPart<'b>>) -> SymResTextInfo<'b> {
 		match self {
 			SymResTextInfo::Text(part) => SymResTextInfo::Text(part.to_owned()),
 			SymResTextInfo::TextVec(parts) => {
@@ -353,7 +353,7 @@ impl<'a> SymbolResult<'a> {
 		Self { address, text, flags, symbol_size: Some(size) }
 	}
 
-	pub(super) fn to_owned<'b>(self, vec: &'b mut Vec<SymResTextPart<'b>>) -> SymbolResult<'b> {
+	pub fn to_owned<'b>(self, vec: &'b mut Vec<SymResTextPart<'b>>) -> SymbolResult<'b> {
 		SymbolResult { address: self.address, text: self.text.to_owned(vec), flags: self.flags, symbol_size: self.symbol_size }
 	}
 }

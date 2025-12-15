@@ -12,7 +12,7 @@ use core::convert::TryInto;
 use lazy_static::lazy_static;
 
 lazy_static! {
-	pub(crate) static ref OP_CODE_INFO_TBL: Box<[OpCodeInfo; IcedConstants::CODE_ENUM_COUNT]> = {
+	pub static ref OP_CODE_INFO_TBL: Box<[OpCodeInfo; IcedConstants::CODE_ENUM_COUNT]> = {
 		let mut result = Vec::with_capacity(IcedConstants::CODE_ENUM_COUNT);
 		let mut sb = String::new();
 		for code in Code::values() {

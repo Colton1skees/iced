@@ -4,11 +4,11 @@
 use crate::formatter::{SpecializedFormatter, SpecializedFormatterTraitOptions, SymbolResolver};
 use alloc::boxed::Box;
 
-pub(super) fn create_default<TraitOptions: SpecializedFormatterTraitOptions>() -> Box<SpecializedFormatter<TraitOptions>> {
+pub fn create_default<TraitOptions: SpecializedFormatterTraitOptions>() -> Box<SpecializedFormatter<TraitOptions>> {
 	Box::new(SpecializedFormatter::<TraitOptions>::new())
 }
 
-pub(super) fn create_inverted<TraitOptions: SpecializedFormatterTraitOptions>() -> Box<SpecializedFormatter<TraitOptions>> {
+pub fn create_inverted<TraitOptions: SpecializedFormatterTraitOptions>() -> Box<SpecializedFormatter<TraitOptions>> {
 	let mut fmt = SpecializedFormatter::<TraitOptions>::new();
 
 	let opt = fmt.options().space_after_operand_separator() ^ true;
@@ -38,13 +38,13 @@ pub(super) fn create_inverted<TraitOptions: SpecializedFormatterTraitOptions>() 
 	Box::new(fmt)
 }
 
-pub(super) fn create_options<TraitOptions: SpecializedFormatterTraitOptions>() -> Box<SpecializedFormatter<TraitOptions>> {
+pub fn create_options<TraitOptions: SpecializedFormatterTraitOptions>() -> Box<SpecializedFormatter<TraitOptions>> {
 	let mut fmt = SpecializedFormatter::<TraitOptions>::new();
 	fmt.options_mut().set_rip_relative_addresses(true);
 	Box::new(fmt)
 }
 
-pub(super) fn create_resolver<TraitOptions: SpecializedFormatterTraitOptions>(
+pub fn create_resolver<TraitOptions: SpecializedFormatterTraitOptions>(
 	symbol_resolver: Box<dyn SymbolResolver>,
 ) -> Box<SpecializedFormatter<TraitOptions>> {
 	let mut fmt = SpecializedFormatter::<TraitOptions>::try_with_options(Some(symbol_resolver)).unwrap();
