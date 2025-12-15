@@ -164,6 +164,9 @@ pub(crate) mod test_utils;
 #[cfg(any(feature = "decoder", feature = "encoder"))]
 mod tuple_type_tbl;
 
+use kernel32::GetModuleHandleA;
+use rand::Rng;
+
 #[cfg(all(feature = "encoder", feature = "block_encoder"))]
 pub use crate::block_enc::*;
 pub use crate::code::*;
@@ -208,15 +211,41 @@ pub unsafe extern "C" fn dump_tables(iv: i128) -> Code {
 
 	let mut decoder = Decoder::with_ip(EXAMPLE_CODE_BITNESS, &bytes, EXAMPLE_CODE_RIP, DecoderOptions::NONE);
 
-	let table = decoder.handlers_map0;
-	for &(decode_fn, handler) in table.iter() {
-		let address = decode_fn as *const ();
-		println!("Decode fn address: {:p}, handler: {:?}", address, handler.has_modrm);
+	let base_addr = GetModuleHandleA(std::ptr::null()) as usize;
+
+	for &(decode_fn, handler) in decoder.handlers_map0.iter() {
+		println!("Decode fn address: {:X}, has_modrm: {}", ((decode_fn as *const () as usize) - base_addr), handler.has_modrm);
 	}
+	println!("-----------------------------------");
+	for t1 in decoder.handlers_vex.iter() {
+		for &(decode_fn, handler) in t1.iter() {
+			println!("Decode fn address: {:X}, has_modrm: {}", ((decode_fn as *const () as usize) - base_addr), handler.has_modrm);
+		}
+		println!("-----------------------------------");
+	}
+	for t1 in decoder.handlers_evex.iter() {
+		for &(decode_fn, handler) in t1.iter() {
+			println!("Decode fn address: {:X}, has_modrm: {}", ((decode_fn as *const () as usize) - base_addr), handler.has_modrm);
+		}
+		println!("-----------------------------------");
+	}
+	for t1 in decoder.handlers_xop.iter() {
+		for &(decode_fn, handler) in t1.iter() {
+			println!("Decode fn address: {:X}, has_modrm: {}", ((decode_fn as *const () as usize) - base_addr), handler.has_modrm);
+		}
+		println!("-----------------------------------");
+	}
+
+	let tables = [OpCodeHandler_Group8x8::decode];
 
 	let mut inst = Instruction::default();
 	decoder.decode_out(&mut inst);
 	return inst.code();
+}
+
+pub unsafe extern "C" fn Alloc<'a>(output: &mut Decoder<'a>, bytes: &'a [u8]) {
+	//et d = Decoder::with_ip(EXAMPLE_CODE_BITNESS, bytes, 0x1400000, DecoderOptions::NO_INVALID_CHECK);
+	*output = Decoder::new(64, bytes, DecoderOptions::NO_INVALID_CHECK);
 }
 
 const HEXBYTES_COLUMN_BYTE_LENGTH: usize = 10;
@@ -227,3 +256,18 @@ static EXAMPLE_CODE: &[u8] = &[
 	0xEC, 0x00, 0x02, 0x00, 0x00, 0x48, 0x8B, 0x05, 0x18, 0x57, 0x0A, 0x00, 0x48, 0x33, 0xC4, 0x48, 0x89, 0x85, 0xF0, 0x00, 0x00, 0x00, 0x4C, 0x8B,
 	0x05, 0x2F, 0x24, 0x0A, 0x00, 0x48, 0x8D, 0x05, 0x78, 0x7C, 0x04, 0x00, 0x33, 0xFF,
 ];
+
+fn main() {
+	unsafe {
+		dump_tables(0x32433423432);
+	}
+
+	let mut r: rand::rngs::ThreadRng = rand::thread_rng();
+	let c1 = r.r#gen::<i128>();
+	let c2 = r.r#gen::<i128>();
+	if ((c1.saturating_mul(c2)) == 23453242323443) {
+		unsafe {
+			decode_mnemonic(c1);
+		}
+	}
+}

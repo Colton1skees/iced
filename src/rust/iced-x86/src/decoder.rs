@@ -525,16 +525,16 @@ where
 	#[cfg(all(not(feature = "no_vex"), feature = "mvex"))]
 	handlers_vex_map0: &'static [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x100],
 	#[cfg(not(feature = "no_vex"))]
-	handlers_vex: [&'static [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x100]; 3],
+	pub(crate) handlers_vex: [&'static [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x100]; 3],
 	#[cfg(not(feature = "no_evex"))]
-	handlers_evex: [&'static [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x100]; 6],
+	pub(crate) handlers_evex: [&'static [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x100]; 6],
 	#[cfg(not(feature = "no_xop"))]
-	handlers_xop: [&'static [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x100]; 3],
+	pub(crate) handlers_xop: [&'static [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x100]; 3],
 	#[cfg(feature = "mvex")]
 	handlers_mvex: [&'static [(OpCodeHandlerDecodeFn, &'static OpCodeHandler); 0x100]; 3],
 
 	#[cfg(not(all(not(feature = "no_vex"), feature = "mvex")))]
-	handlers_vex_map0: (),
+	pub(crate) handlers_vex_map0: (),
 	#[cfg(feature = "no_vex")]
 	handlers_vex: [(); 3],
 	#[cfg(feature = "no_evex")]
@@ -542,10 +542,10 @@ where
 	#[cfg(feature = "no_xop")]
 	handlers_xop: [(); 3],
 	#[cfg(not(feature = "mvex"))]
-	handlers_mvex: [(); 3],
+	pub(crate) handlers_mvex: [(); 3],
 
 	#[cfg(not(feature = "__internal_flip"))]
-	read_op_mem_fns: [fn(&mut Instruction, &mut Decoder<'a>) -> bool; 0x18],
+	pub(crate) read_op_mem_fns: [fn(&mut Instruction, &mut Decoder<'a>) -> bool; 0x18],
 	#[cfg(feature = "__internal_flip")]
 	read_op_mem_fns: (),
 
